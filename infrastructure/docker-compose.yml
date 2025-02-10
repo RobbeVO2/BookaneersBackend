@@ -1,0 +1,32 @@
+services:
+  db_postgresql_bookaneers:
+    image: postgres:15.8-alpine
+    environment:
+      POSTGRES_DB: 'bookaneers_db'
+      POSTGRES_USER: 'user'
+      POSTGRES_PASSWORD: 'password'
+    ports:
+      - '5432:5432'
+    networks:
+      - backend
+    volumes:
+      - ./kdg/postgres/data:/var/lib/postgresql/data
+
+  ollama:
+      image: ollama/ollama
+      container_name: ollama
+      restart: unless-stopped
+      ports:
+        - "11434:11434"
+      volumes:
+        - ollama:/root/.ollama
+      command: >
+        sh -c "ollama pull bramvanroy/fietje-2b-chat:f16 && tail -f /dev/null"
+
+volumes:
+    ollama:
+
+networks:
+  backend:
+    name: back-network
+    driver: bridge
