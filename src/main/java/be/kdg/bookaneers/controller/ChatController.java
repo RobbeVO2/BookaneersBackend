@@ -20,6 +20,6 @@ public class ChatController {
 
     @PostMapping("/ask")
     public String chat(@RequestBody String userMessage) {
-        return chatLanguageModel.generate(userMessage);
+        return chatLanguageModel.chat(userMessage);
     }
 }

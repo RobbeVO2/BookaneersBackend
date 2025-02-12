@@ -20,8 +20,8 @@ public class Exercise {
     @ElementCollection
     private List<String> synonyms;
     private char[] guessedLetters;
-    @OneToMany
-    private List<Letter> letter;
+    @OneToMany(mappedBy = "exercise")
+    private List<Letter> letters;
     @ManyToOne
     private Game game;
 }
