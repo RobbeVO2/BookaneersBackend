@@ -1,23 +1,21 @@
-package com.example.bookaneers.chatmodel.fietje;
+package be.kdg.bookaneers.chatmodel.fietje;
 
 import dev.langchain4j.model.chat.ChatLanguageModel;
-import dev.langchain4j.model.ollama.OllamaChatModel;
+import dev.langchain4j.model.openai.OpenAiChatModel;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 
 @Configuration
 public class FietjeApiConfiguration {
 
-    @Profile({"small"})
     @Bean
     ChatLanguageModel fietjeChatLanguageModel() {
-        return OllamaChatModel.builder()
-                .baseUrl("http://localhost:11434/")
-                .modelName("fietje-2b-chat")
+        return OpenAiChatModel.builder()
+                .baseUrl("http://localhost:1234/v1")
+                .apiKey("NULL")
+                .modelName("fietje-2-chat")
                 .logRequests(true)
                 .logResponses(true)
                 .build();
     }
 }
-
