@@ -1,4 +1,4 @@
-package be.kdg.bookaneers;
+package be.kdg.bookaneers.controller;
 
 import dev.langchain4j.model.chat.ChatLanguageModel;
 import org.springframework.beans.factory.annotation.Autowired;
