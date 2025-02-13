@@ -31,7 +31,13 @@ public class ExerciseService {
             var letters = exercise.getLetters().stream()
                     .map(letter -> new LetterDto(letter.getCharacter(), letter.isFound()))
                     .toList();
-            return new ExerciseDto(exercise.getFlowerStage(), exercise.getSentence(), exercise.getSynonyms(),
+            var synonymString = new StringBuilder();
+            var synonyms = exercise.getSynonyms();
+            for (int i = 0; i < exercise.getSynonyms().size(); i++) {
+                synonymString.append(synonyms.get(i) + ", ");
+            }
+            synonymString.delete(synonymString.length() - 2, synonymString.length());
+            return new ExerciseDto(exercise.getFlowerStage(), exercise.getSentence(), synonymString.toString(),
                     exercise.getGuessedLetters(), letters);
         });
     }
@@ -50,7 +56,13 @@ public class ExerciseService {
             var letters = example.getLetters().stream()
                     .map(letter -> new LetterDto(letter.getCharacter(), letter.isFound()))
                     .toList();
-            return new ExerciseDto(example.getFlowerStage(), example.getSentence(), example.getSynonyms(),
+            var synonymString = new StringBuilder();
+            var synonyms = example.getSynonyms();
+            for (int i = 0; i < example.getSynonyms().size(); i++) {
+                synonymString.append(synonyms.get(i) + ", ");
+            }
+            synonymString.delete(synonymString.length() - 2, synonymString.length());
+            return new ExerciseDto(example.getFlowerStage(), example.getSentence(), synonymString.toString(),
                     example.getGuessedLetters(), letters);
         });
     }
