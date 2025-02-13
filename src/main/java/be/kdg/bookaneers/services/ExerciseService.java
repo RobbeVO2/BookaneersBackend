@@ -25,8 +25,15 @@ public class ExerciseService {
         return exerciseRepository.findAll();
     }
 
-    public Optional<Exercise> findById(UUID id) {
-        return exerciseRepository.findById(id);
+    public Optional<ExerciseDto> findById(UUID id) {
+        var optExercise = exerciseRepository.findById(id);
+        return optExercise.map(exercise -> {
+            var letters = exercise.getLetters().stream()
+                    .map(letter -> new LetterDto(letter.getCharacter(), letter.isFound()))
+                    .toList();
+            return new ExerciseDto(exercise.getFlowerStage(), exercise.getSentence(), exercise.getSynonyms(),
+                    exercise.getGuessedLetters(), letters);
+        });
     }
 
     public Exercise save(Exercise exercise) {
