@@ -1,6 +1,7 @@
 package be.kdg.bookaneers.services;
 
 import be.kdg.bookaneers.domain.Exercise;
+import be.kdg.bookaneers.domain.Letter;
 import be.kdg.bookaneers.dto.ExerciseDto;
 import be.kdg.bookaneers.dto.LetterDto;
 import be.kdg.bookaneers.repositories.ExerciseRepository;
@@ -11,14 +12,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class ExerciseService {
 
     private final ExerciseRepository exerciseRepository;
+    private final ChatService chatService;
 
-    public ExerciseService(ExerciseRepository exerciseRepository) {
+    public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService) {
         this.exerciseRepository = exerciseRepository;
+        this.chatService = chatService;
     }
 
     public List<Exercise> findAll() {
@@ -65,5 +69,18 @@ public class ExerciseService {
             return new ExerciseDto(example.getFlowerStage(), example.getSentence(), synonymString.toString(),
                     example.getGuessedLetters(), letters);
         });
+    }
+
+    public Exercise createExerciseFromWord(String word, UUID textId) {
+        Exercise exercise = new Exercise();
+        exercise.setSentence(word);
+        exercise.setGuessedLetters(new char[word.length()]);
+        List<Letter> letters = word.chars()
+                .mapToObj(c -> new Letter((char) c, false, exercise))
+                .collect(Collectors.toList());
+        exercise.setLetters(letters);
+        String synonyms = chatService.synonym(word);
+        exercise.setSynonyms(List.of(synonyms.split(", ")));
+        return exerciseRepository.save(exercise);
     }
 }

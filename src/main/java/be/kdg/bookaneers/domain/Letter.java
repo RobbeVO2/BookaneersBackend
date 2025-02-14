@@ -17,5 +17,8 @@ public class Letter {
     private boolean found;
     @ManyToOne
     private Exercise exercise;
+
+    public Letter() {
+    }
 }
 

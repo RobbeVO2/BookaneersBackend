@@ -2,5 +2,5 @@ POST http://localhost:8080/chat/synonym
 Content-Type: application/json
 
 {
-  "userMessage": "Lopen"
+  "userMessage": "Rennen"
 }

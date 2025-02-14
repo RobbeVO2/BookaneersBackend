@@ -13,7 +13,7 @@ public class FietjeApiConfiguration {
         return OpenAiChatModel.builder()
                 .baseUrl("http://localhost:1234/v1")
                 .apiKey("NULL")
-                .modelName("fietje-2-chat")
+                .modelName("llama-3-8b-gpt-4o-ru1.0")
                 .logRequests(true)
                 .logResponses(true)
                 .build();
