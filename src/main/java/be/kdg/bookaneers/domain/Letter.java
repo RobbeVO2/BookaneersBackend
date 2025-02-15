@@ -20,5 +20,8 @@ public class Letter {
 
     public Letter() {
     }
+
+    public Letter(char c, boolean b, Exercise exercise) {
+    }
 }
 

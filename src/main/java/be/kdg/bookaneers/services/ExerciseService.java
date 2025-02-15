@@ -2,16 +2,16 @@ package be.kdg.bookaneers.services;
 
 import be.kdg.bookaneers.domain.Exercise;
 import be.kdg.bookaneers.domain.Letter;
+import be.kdg.bookaneers.domain.Stage;
+import be.kdg.bookaneers.domain.Text;
 import be.kdg.bookaneers.dto.ExerciseDto;
 import be.kdg.bookaneers.dto.LetterDto;
 import be.kdg.bookaneers.repositories.ExerciseRepository;
+import be.kdg.bookaneers.repositories.TextRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -19,10 +19,12 @@ public class ExerciseService {
 
     private final ExerciseRepository exerciseRepository;
     private final ChatService chatService;
+    private final TextRepository textRepository;
 
-    public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService) {
+    public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService, TextRepository textRepository) {
         this.exerciseRepository = exerciseRepository;
         this.chatService = chatService;
+        this.textRepository = textRepository;
     }
 
     public List<Exercise> findAll() {
@@ -71,16 +73,53 @@ public class ExerciseService {
         });
     }
 
-    public Exercise createExerciseFromWord(String word, UUID textId) {
+    public ExerciseDto createExerciseFromWord(String word, UUID textId) {
+        String sentenceWithWord = findSentenceContainingWord(word, textId);
+
         Exercise exercise = new Exercise();
-        exercise.setSentence(word);
-        exercise.setGuessedLetters(new char[word.length()]);
-        List<Letter> letters = word.chars()
+        exercise.setFlowerStage(Stage.EMPTY);
+        exercise.setSentence(sentenceWithWord);
+        exercise.setGuessedLetters(new char[sentenceWithWord.length()]);
+
+        List<Letter> letters = sentenceWithWord.chars()
                 .mapToObj(c -> new Letter((char) c, false, exercise))
                 .collect(Collectors.toList());
         exercise.setLetters(letters);
+
         String synonyms = chatService.synonym(word);
         exercise.setSynonyms(List.of(synonyms.split(", ")));
-        return exerciseRepository.save(exercise);
+
+        Exercise savedExercise = exerciseRepository.save(exercise);
+
+        return convertToDto(savedExercise);
     }
+
+
+    private String findSentenceContainingWord(String word, UUID textId) {
+        Optional<Text> optionalText = textRepository.findById(textId);
+        if (optionalText.isEmpty()) {
+            throw new IllegalArgumentException("Text not found for the given ID");
+        }
+
+        Text text = optionalText.get();
+        String[] sentences = text.getContent().split("\\. ");
+        return Arrays.stream(sentences)
+                .filter(sentence -> sentence.contains(word))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("No sentence found containing the word"));
+    }
+    private ExerciseDto convertToDto(Exercise exercise) {
+        List<LetterDto> letterDtos = exercise.getLetters().stream()
+                .map(letter -> new LetterDto(letter.getCharacter(), letter. isFound()))
+                .collect(Collectors.toList());
+
+        return new ExerciseDto(
+                exercise.getFlowerStage(),
+                exercise.getSentence(),
+                String.join(", ", exercise.getSynonyms()), // Convert list back to string
+                exercise.getGuessedLetters(),
+                letterDtos
+        );
+    }
+
 }
