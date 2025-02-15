@@ -23,7 +23,7 @@ VALUES
 INSERT INTO exercise (id, flower_stage, sentence, guessed_letters, game_id)
 VALUES
     (gen_random_uuid(), 1, 'Dit is een zin.', '{"a", "b"}', (SELECT id FROM game WHERE code = 'CODE123' LIMIT 1)),
-    ('a1b2c3d4-e5f6-7890-1234-567890abcdef', 3, 'Loes rijdt graag op haar _', '{"t", "s", "e", "d"}', (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1));
+    ('a1b2c3d4-e5f6-7890-1234-567890abcdef', 7, 'Loes rijdt graag op haar _', '{"t", "s", "e", "d", "k", "h", "m", "i"}', (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1));
 
 
 -- Insert data into the letter table
