@@ -1,9 +1,6 @@
 package be.kdg.bookaneers.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,5 +15,7 @@ public class Team {
     private UUID id;
     private int playerCount;
     private int score;
+    @ManyToOne
+    private Game game;
 }
 
