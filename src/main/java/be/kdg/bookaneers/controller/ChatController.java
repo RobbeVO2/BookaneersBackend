@@ -27,6 +27,6 @@ public class ChatController {
     @PostMapping("/synonym")
     public String synonym(@RequestBody String systemMessage) {
         String context = GENERAL_CONTEXT + "\n" + "System: " + systemMessage;
-        return chatLanguageModel.generate(context + "\nAI:");
+        return chatLanguageModel.chat(context + "\nAI:");
     }
 }

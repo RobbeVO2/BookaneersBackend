@@ -16,9 +16,9 @@ public class Game {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     private String code;
-    @OneToMany
+    @OneToMany(mappedBy = "game")
     private List<Exercise> exercises;
-    @OneToMany
+    @OneToMany(mappedBy = "game")
     @Size(min = 1, max = 2, message = "A game must have 1 or 2 teams.")
     private List<Team> teams;
     @OneToMany
