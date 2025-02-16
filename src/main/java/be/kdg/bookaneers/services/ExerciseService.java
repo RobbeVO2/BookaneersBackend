@@ -79,8 +79,6 @@ public class ExerciseService {
         Exercise exercise = new Exercise();
         exercise.setFlowerStage(Stage.EMPTY);
         exercise.setSentence(sentenceWithWord);
-        exercise.setGuessedLetters(new char[sentenceWithWord.length()]);
-
         List<Letter> letters = sentenceWithWord.chars()
                 .mapToObj(c -> new Letter((char) c, false, exercise))
                 .collect(Collectors.toList());
