@@ -31,7 +31,10 @@ public class TextToSpeechService {
                             .build();
 
             AudioConfig audioConfig =
-                    AudioConfig.newBuilder().setAudioEncoding(AudioEncoding.MP3).build();
+                    AudioConfig.newBuilder()
+                            .setAudioEncoding(AudioEncoding.MP3)
+                            .setSpeakingRate(0.8)
+                            .build();
 
             SynthesizeSpeechResponse response =
                     textToSpeechClient.synthesizeSpeech(input, voice, audioConfig);
