@@ -6,6 +6,7 @@ import be.kdg.bookaneers.dto.TextDto;
 import be.kdg.bookaneers.services.TextService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -27,7 +28,10 @@ public class TextController {
         return ResponseEntity.ok(textService.getAllTexts());
     }
     @GetMapping("/{id}")
-    public ResponseEntity<Optional<TextDto>> getTextById(UUID id) {
-        return ResponseEntity.ok(textService.getTextById(id));
+    public ResponseEntity<TextDto> getTextById(@PathVariable UUID id) {
+        return textService.getTextById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
+
 }

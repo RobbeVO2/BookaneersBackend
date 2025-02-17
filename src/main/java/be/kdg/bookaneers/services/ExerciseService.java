@@ -11,10 +11,7 @@ import be.kdg.bookaneers.repositories.TextRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -46,7 +43,7 @@ public class ExerciseService {
                 synonymString.append(synonyms.get(i) + ", ");
             }
             synonymString.delete(synonymString.length() - 2, synonymString.length());
-            return new ExerciseDto(exercise.getFlowerStage(), exercise.getSentence(), synonymString.toString(),
+            return new ExerciseDto(exercise.getId(),exercise.getFlowerStage(), exercise.getSentence(), synonymString.toString(),
                     exercise.getGuessedLetters(), letters);
         });
     }
@@ -71,7 +68,7 @@ public class ExerciseService {
                 synonymString.append(synonyms.get(i) + ", ");
             }
             synonymString.delete(synonymString.length() - 2, synonymString.length());
-            return new ExerciseDto(example.getFlowerStage(), example.getSentence(), synonymString.toString(),
+            return new ExerciseDto(example.getId(),example.getFlowerStage(), example.getSentence(), synonymString.toString(),
                     example.getGuessedLetters(), letters);
         });
     }
@@ -81,7 +78,7 @@ public class ExerciseService {
 
         Exercise exercise = new Exercise();
         exercise.setFlowerStage(Stage.EMPTY);
-        exercise.setSentence(sentenceWithWord);
+        exercise.setSentence(sentenceWithWord + " _");
         List<Letter> letters = sentenceWithWord.chars()
                 .mapToObj(c -> new Letter((char) c, false, exercise))
                 .collect(Collectors.toList());
@@ -104,10 +101,12 @@ public class ExerciseService {
 
         Text text = optionalText.get();
         String[] sentences = text.getContent().split("\\. ");
-        return Arrays.stream(sentences)
+        String sentenceWithWord = Arrays.stream(sentences)
                 .filter(sentence -> sentence.contains(word))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("No sentence found containing the word"));
+
+        return sentenceWithWord.replace(word, "_");
     }
     private ExerciseDto convertToDto(Exercise exercise) {
         List<LetterDto> letterDtos = exercise.getLetters().stream()
@@ -115,9 +114,10 @@ public class ExerciseService {
                 .collect(Collectors.toList());
 
         return new ExerciseDto(
+                exercise.getId(),
                 exercise.getFlowerStage(),
                 exercise.getSentence(),
-                String.join(", ", exercise.getSynonyms()), // Convert list back to string
+                String.join(", ", exercise.getSynonyms()),
                 exercise.getGuessedLetters(),
                 letterDtos
         );
