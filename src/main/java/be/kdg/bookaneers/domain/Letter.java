@@ -17,5 +17,13 @@ public class Letter {
     private boolean found;
     @ManyToOne
     private Exercise exercise;
+
+    public Letter() {
+    }
+
+    public Letter(char c, boolean b) {
+        this.character = c;
+        this.found = b;
+    }
 }
 
