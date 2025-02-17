@@ -1,13 +1,14 @@
 package be.kdg.bookaneers.services;
 
 import be.kdg.bookaneers.domain.Text;
+import be.kdg.bookaneers.dto.TextDto;
 import be.kdg.bookaneers.repositories.TextRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class TextService {
@@ -18,12 +19,15 @@ public class TextService {
         this.textRepository = textRepository;
     }
 
-    public List<Text> findAll() {
-        return textRepository.findAll();
+    public List<TextDto> getAllTexts() {
+        return textRepository.findAll().stream()
+                .map(text -> new TextDto(text.getTitle(), text.getContent()))
+                .collect(Collectors.toList());
     }
 
-    public Optional<Text> findById(UUID id) {
-        return textRepository.findById(id);
+    public Optional<TextDto> getTextById(UUID id) {
+        return textRepository.findById(id)
+                .map(text -> new TextDto(text.getTitle(), text.getContent()));
     }
 
     public Text save(Text text) {
@@ -33,4 +37,5 @@ public class TextService {
     public void deleteById(UUID id) {
         textRepository.deleteById(id);
     }
+
 }

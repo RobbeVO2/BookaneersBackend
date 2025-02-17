@@ -2,5 +2,14 @@ POST http://localhost:8080/chat/synonym
 Content-Type: application/json
 
 {
-  "userMessage": "Lopen"
+  "userMessage": "Rennen"
+}
+###
+
+POST http://localhost:8080/api/exercises/create
+Content-Type: application/json
+
+{
+"word": "stal",
+"textId": "96087baa-f797-4bff-b07c-06046164ea0c"
 }
