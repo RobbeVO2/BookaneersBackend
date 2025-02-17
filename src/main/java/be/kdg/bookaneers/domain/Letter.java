@@ -21,7 +21,9 @@ public class Letter {
     public Letter() {
     }
 
-    public Letter(char c, boolean b, Exercise exercise) {
+    public Letter(char c, boolean b) {
+        this.character = c;
+        this.found = b;
     }
 }
 

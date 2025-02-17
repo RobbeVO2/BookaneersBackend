@@ -1,4 +1,4 @@
-package be.kdg.bookaneers.chatmodel.fietje;
+package be.kdg.bookaneers.chatmodel.LLM;
 
 import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class FietjeApiConfiguration {
+public class LLMApiConfiguration {
 
     @Bean
     ChatLanguageModel fietjeChatLanguageModel() {

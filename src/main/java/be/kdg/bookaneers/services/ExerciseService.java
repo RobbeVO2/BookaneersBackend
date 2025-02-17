@@ -7,6 +7,7 @@ import be.kdg.bookaneers.domain.Text;
 import be.kdg.bookaneers.dto.ExerciseDto;
 import be.kdg.bookaneers.dto.LetterDto;
 import be.kdg.bookaneers.repositories.ExerciseRepository;
+import be.kdg.bookaneers.repositories.LetterRepository;
 import be.kdg.bookaneers.repositories.TextRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,11 +21,13 @@ public class ExerciseService {
     private final ExerciseRepository exerciseRepository;
     private final ChatService chatService;
     private final TextRepository textRepository;
+    private final LetterRepository letterRepository;
 
-    public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService, TextRepository textRepository) {
+    public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService, TextRepository textRepository, LetterRepository letterRepository) {
         this.exerciseRepository = exerciseRepository;
         this.chatService = chatService;
         this.textRepository = textRepository;
+        this.letterRepository = letterRepository;
     }
 
     public List<Exercise> findAll() {
@@ -78,16 +81,24 @@ public class ExerciseService {
 
         Exercise exercise = new Exercise();
         exercise.setFlowerStage(Stage.EMPTY);
-        exercise.setSentence(sentenceWithWord + " _");
-        List<Letter> letters = sentenceWithWord.chars()
-                .mapToObj(c -> new Letter((char) c, false, exercise))
-                .collect(Collectors.toList());
+        exercise.setSentence(sentenceWithWord);
+        List<Letter> letters = new ArrayList<>();
+        for (char c : word.toCharArray()) {
+            Letter letter= new Letter(c, false);
+            letters.add(letter);
+        }
+        letterRepository.saveAll(letters);
         exercise.setLetters(letters);
 
         String synonyms = chatService.synonym(word);
         exercise.setSynonyms(List.of(synonyms.split(", ")));
 
         Exercise savedExercise = exerciseRepository.save(exercise);
+
+        letters.forEach(letter -> {
+            letter.setExercise(savedExercise);
+            letterRepository.save(letter);
+        });
 
         return convertToDto(savedExercise);
     }
