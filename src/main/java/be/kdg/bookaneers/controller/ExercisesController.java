@@ -18,11 +18,6 @@ public class ExercisesController {
         this.exerciseService = exerciseService;
     }
 
-    @GetMapping("sample")
-    public ResponseEntity<ExerciseDto> getSampleExercise() {
-        return exerciseService.findSample().map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
 
     @GetMapping("{id}")
     public ResponseEntity<ExerciseDto> getExerciseById(@PathVariable UUID id) {

@@ -6,6 +6,8 @@ import be.kdg.bookaneers.domain.Stage;
 import be.kdg.bookaneers.domain.Text;
 import be.kdg.bookaneers.dto.ExerciseDto;
 import be.kdg.bookaneers.dto.LetterDto;
+import be.kdg.bookaneers.exceptions.BadRequestException;
+import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.repositories.ExerciseRepository;
 import be.kdg.bookaneers.repositories.LetterRepository;
 import be.kdg.bookaneers.repositories.TextRepository;
@@ -59,22 +61,6 @@ public class ExerciseService {
         exerciseRepository.deleteById(id);
     }
 
-    public Optional<ExerciseDto> findSample() {
-        var sample = exerciseRepository.findById(UUID.fromString("a1b2c3d4-e5f6-7890-1234-567890abcdef"));
-        return sample.map(example -> {
-            var letters = example.getLetters().stream()
-                    .map(letter -> new LetterDto(letter.getCharacter(), letter.isFound()))
-                    .toList();
-            var synonymString = new StringBuilder();
-            var synonyms = example.getSynonyms();
-            for (int i = 0; i < example.getSynonyms().size(); i++) {
-                synonymString.append(synonyms.get(i) + ", ");
-            }
-            synonymString.delete(synonymString.length() - 2, synonymString.length());
-            return new ExerciseDto(example.getId(),example.getFlowerStage(), example.getSentence(), synonymString.toString(),
-                    example.getGuessedLetters(), letters);
-        });
-    }
 
     public ExerciseDto createExerciseFromWord(String word, UUID textId) {
         String sentenceWithWord = findSentenceContainingWord(word, textId);
@@ -107,7 +93,7 @@ public class ExerciseService {
     private String findSentenceContainingWord(String word, UUID textId) {
         Optional<Text> optionalText = textRepository.findById(textId);
         if (optionalText.isEmpty()) {
-            throw new IllegalArgumentException("Text not found for the given ID");
+            throw new NotFoundException("Text not found for the given ID");
         }
 
         Text text = optionalText.get();
@@ -115,7 +101,7 @@ public class ExerciseService {
         String sentenceWithWord = Arrays.stream(sentences)
                 .filter(sentence -> sentence.contains(word))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("No sentence found containing the word"));
+                .orElseThrow(() -> new BadRequestException("No sentence found containing the word"));
 
         return sentenceWithWord.replace(word, "_");
     }
