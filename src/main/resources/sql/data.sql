@@ -1,23 +1,24 @@
--- Insert data into the team table
-INSERT INTO team (id, player_count, score)
-VALUES
-    (gen_random_uuid(), 2, 10),
-    (gen_random_uuid(), 1, 20),
-    (gen_random_uuid(), 3, 10),
-    (gen_random_uuid(), 1, 20);
-
 -- Insert data into the text table
 INSERT INTO text (id, title, content)
 VALUES
     (gen_random_uuid(), 'Verhaal 1', 'Dit is de inhoud van verhaal 1.'),
     (gen_random_uuid(), 'Verhaal 2', 'Dit is de inhoud van verhaal 2.'),
-    ('e1bd0ff9-6d42-498e-b0e8-233141a5aa4c', 'Loes en haar paard', 'Loes gaat naar de stal. Loes rijdt graag op haar paard. Het paard van Loes heet Chica. Loes geeft Chica een wortel.');
+    (gen_random_uuid(), 'Loes en haar paard', 'Loes gaat naar de stal. Loes rijdt graag op haar paard. Het paard van Loes heet Chica. Loes geeft Chica een wortel.');
 
 -- Insert data into the game table
-INSERT INTO game (id, code)
+INSERT INTO game (id, code, text_id)
 VALUES
-    (gen_random_uuid(), 'CODE123'),
-    (gen_random_uuid(), 'CODE456');
+    (gen_random_uuid(), 'CODE123', (SELECT id FROM text WHERE title = 'Verhaal 1' LIMIT 1)),
+    (gen_random_uuid(), 'CODE456', (SELECT id FROM text WHERE title = 'Verhaal 2' LIMIT 1)),
+    ('e1bd0ff9-6d42-498e-b0e8-233141a5aa4c', 'CODE789', (SELECT id FROM text WHERE title = 'Loes en haar paard' LIMIT 1));
+
+-- Insert data into the team table
+INSERT INTO team (id, player_count, score, role, game_id)
+VALUES
+    (gen_random_uuid(), 2, 10, 0, (SELECT id FROM game WHERE code = 'CODE123' LIMIT 1)),
+    (gen_random_uuid(), 1, 20, 1, (SELECT id FROM game WHERE code = 'CODE123' LIMIT 1)),
+    (gen_random_uuid(), 3, 10, 0, (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1)),
+    (gen_random_uuid(), 1, 20, 1, (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1));
 
 -- Insert data into the exercise table
 INSERT INTO exercise (id, flower_stage, sentence, guessed_letters, game_id)
@@ -44,10 +45,3 @@ VALUES
     ((SELECT id FROM exercise WHERE sentence = 'Dit is een zin.' LIMIT 1), 'synoniem2'),
     ((SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1), 'knol'),
     ((SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1), 'ros');
-
--- Insert data into the game_texts table
-INSERT INTO game_texts (game_id, texts_id)
-VALUES
-    ((SELECT id FROM game WHERE code = 'CODE123' LIMIT 1), (SELECT id FROM text WHERE title = 'Verhaal 1' LIMIT 1)),
-    ((SELECT id FROM game WHERE code = 'CODE123' LIMIT 1), (SELECT id FROM text WHERE title = 'Verhaal 2' LIMIT 1)),
-    ((SELECT id FROM game WHERE code = 'CODE456' LIMIT 1), (SELECT id FROM text WHERE title = 'Loes en haar paard' LIMIT 1));

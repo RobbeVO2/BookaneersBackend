@@ -21,7 +21,6 @@ public class Game {
     @OneToMany(mappedBy = "game")
     @Size(min = 1, max = 2, message = "A game must have 1 or 2 teams.")
     private List<Team> teams;
-    @OneToMany
-    private List<Text> texts;
-
+    @ManyToOne
+    private Text text;
 }
