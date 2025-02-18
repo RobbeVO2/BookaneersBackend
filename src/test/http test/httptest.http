@@ -13,3 +13,6 @@ Content-Type: application/json
 "word": "stal",
 "textId": "96087baa-f797-4bff-b07c-06046164ea0c"
 }
+
+###
+POST http://localhost:8080/api/games?textId=515c7aae-c915-4805-853e-48f919d0c3e2
