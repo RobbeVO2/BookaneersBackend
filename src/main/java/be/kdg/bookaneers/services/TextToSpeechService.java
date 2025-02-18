@@ -1,17 +1,11 @@
 package be.kdg.bookaneers.services;
 
 // Imports the Google Cloud client library
-import com.google.cloud.texttospeech.v1.AudioConfig;
-import com.google.cloud.texttospeech.v1.AudioEncoding;
-import com.google.cloud.texttospeech.v1.SsmlVoiceGender;
-import com.google.cloud.texttospeech.v1.SynthesisInput;
-import com.google.cloud.texttospeech.v1.SynthesizeSpeechResponse;
-import com.google.cloud.texttospeech.v1.TextToSpeechClient;
-import com.google.cloud.texttospeech.v1.VoiceSelectionParams;
+
+import com.google.cloud.texttospeech.v1.*;
 import com.google.protobuf.ByteString;
 import org.springframework.stereotype.Service;
 
-import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -27,6 +21,7 @@ public class TextToSpeechService {
             VoiceSelectionParams voice =
                     VoiceSelectionParams.newBuilder()
                             .setLanguageCode("nl-BE")
+                            .setName("nl-BE-Standard-A")
                             .setSsmlGender(SsmlVoiceGender.FEMALE)
                             .build();
 
@@ -42,11 +37,14 @@ public class TextToSpeechService {
             // Get the audio contents from the response
             ByteString audioContents = response.getAudioContent();
 
+            String filepath = "src/main/resources/audio/tts.mp3";
+
             // Write the response to the output file.
-            try (OutputStream out = new FileOutputStream("src/main/resources/audio/tts.mp3")) {
+            try (OutputStream out = new FileOutputStream(filepath)) {
                 out.write(audioContents.toByteArray());
-                return "src/main/resources/audio/tts.mp3";
             }
+
+            return filepath;
         }
     }
 }

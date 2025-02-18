@@ -11,7 +11,6 @@ import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.repositories.ExerciseRepository;
 import be.kdg.bookaneers.repositories.LetterRepository;
 import be.kdg.bookaneers.repositories.TextRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;

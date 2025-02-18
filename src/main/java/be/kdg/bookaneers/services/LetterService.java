@@ -2,7 +2,6 @@ package be.kdg.bookaneers.services;
 
 import be.kdg.bookaneers.domain.Letter;
 import be.kdg.bookaneers.repositories.LetterRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

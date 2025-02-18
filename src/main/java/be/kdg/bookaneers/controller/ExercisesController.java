@@ -1,6 +1,5 @@
 package be.kdg.bookaneers.controller;
 
-import be.kdg.bookaneers.domain.Exercise;
 import be.kdg.bookaneers.dto.ExerciseDto;
 import be.kdg.bookaneers.dto.ExerciseRequestDto;
 import be.kdg.bookaneers.services.ExerciseService;

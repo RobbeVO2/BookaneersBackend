@@ -11,7 +11,7 @@ INSERT INTO text (id, title, content)
 VALUES
     (gen_random_uuid(), 'Verhaal 1', 'Dit is de inhoud van verhaal 1.'),
     (gen_random_uuid(), 'Verhaal 2', 'Dit is de inhoud van verhaal 2.'),
-    (gen_random_uuid(), 'Loes en haar paard', 'Loes gaat naar de stal. Loes rijdt graag op haar paard. Het paard van Loes heet Chica. Loes geeft Chica een wortel.');
+    ('e1bd0ff9-6d42-498e-b0e8-233141a5aa4c', 'Loes en haar paard', 'Loes gaat naar de stal. Loes rijdt graag op haar paard. Het paard van Loes heet Chica. Loes geeft Chica een wortel.');
 
 -- Insert data into the game table
 INSERT INTO game (id, code)
