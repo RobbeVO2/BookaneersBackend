@@ -13,3 +13,7 @@ Content-Type: application/json
 "word": "stal",
 "textId": "96087baa-f797-4bff-b07c-06046164ea0c"
 }
+###
+POST http://localhost:8080/api/exercises/5e8840e3-b458-497f-b50e-2fa727baa638/guess?letter=a
+Content-Type: application/json
+
