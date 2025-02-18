@@ -1,12 +1,10 @@
 package be.kdg.bookaneers.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -18,4 +16,6 @@ public class Text {
     private UUID id;
     private String title;
     private String content;
+    @OneToMany(mappedBy = "text")
+    private List<Game> games;
 }

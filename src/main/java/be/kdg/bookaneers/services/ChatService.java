@@ -4,6 +4,9 @@ import dev.langchain4j.model.chat.ChatLanguageModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 
 @Service
 public class ChatService {
@@ -23,7 +26,15 @@ public class ChatService {
 
     public String synonym(String systemMessage) {
         String context = GENERAL_CONTEXT + "\n" + "System: " + systemMessage;
-        String response =  chatLanguageModel.chat(context + "\nAI:");
-        return response;
+        String response;
+        Pattern pattern = Pattern.compile("\\b\\w+, \\w+\\b");
+        Matcher matcher;
+
+        do {
+            response = chatLanguageModel.chat(context + "\nAI:");
+            matcher = pattern.matcher(response);
+        } while (!matcher.find());
+
+        return matcher.group();
     }
 }
