@@ -61,41 +61,39 @@ public class ExerciseService {
     }
 
 
-    public ExerciseDto createExerciseFromWord(String word, UUID textId) {
-        String sentenceWithWord = findSentenceContainingWord(word, textId);
+    public ExerciseDto createExerciseFromWord(String word, UUID gameId) {
+        var optText = textRepository.findByGameId(gameId);
+        if (optText.isPresent()) {
+            String sentenceWithWord = findSentenceContainingWord(word, optText.get());
 
-        Exercise exercise = new Exercise();
-        exercise.setFlowerStage(Stage.EMPTY);
-        exercise.setSentence(sentenceWithWord);
-        List<Letter> letters = new ArrayList<>();
-        for (char c : word.toCharArray()) {
-            Letter letter= new Letter(c, false);
-            letters.add(letter);
+            Exercise exercise = new Exercise();
+            exercise.setFlowerStage(Stage.EMPTY);
+            exercise.setSentence(sentenceWithWord);
+            List<Letter> letters = new ArrayList<>();
+            for (char c : word.toCharArray()) {
+                Letter letter= new Letter(c, false);
+                letters.add(letter);
+            }
+            letterRepository.saveAll(letters);
+            exercise.setLetters(letters);
+
+            String synonyms = chatService.synonym(word);
+            exercise.setSynonyms(List.of(synonyms.split(", ")));
+
+            Exercise savedExercise = exerciseRepository.save(exercise);
+
+            letters.forEach(letter -> {
+                letter.setExercise(savedExercise);
+                letterRepository.save(letter);
+            });
+
+            return convertToDto(savedExercise);
         }
-        letterRepository.saveAll(letters);
-        exercise.setLetters(letters);
-
-        String synonyms = chatService.synonym(word);
-        exercise.setSynonyms(List.of(synonyms.split(", ")));
-
-        Exercise savedExercise = exerciseRepository.save(exercise);
-
-        letters.forEach(letter -> {
-            letter.setExercise(savedExercise);
-            letterRepository.save(letter);
-        });
-
-        return convertToDto(savedExercise);
+        throw new NotFoundException("Game with ID: " + gameId + " does not have a text");
     }
 
 
-    private String findSentenceContainingWord(String word, UUID textId) {
-        Optional<Text> optionalText = textRepository.findById(textId);
-        if (optionalText.isEmpty()) {
-            throw new NotFoundException("Text not found for the given ID");
-        }
-
-        Text text = optionalText.get();
+    private String findSentenceContainingWord(String word, Text text) {
         String[] sentences = text.getContent().split("\\. ");
         String sentenceWithWord = Arrays.stream(sentences)
                 .filter(sentence -> sentence.contains(word))
