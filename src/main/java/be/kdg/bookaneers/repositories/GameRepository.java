@@ -1,6 +1,8 @@
 package be.kdg.bookaneers.repositories;
 
 import be.kdg.bookaneers.domain.Game;
+import be.kdg.bookaneers.dto.GameDto;
+import org.apache.el.stream.Stream;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -17,4 +19,12 @@ public interface GameRepository extends JpaRepository<Game, UUID> {
     WHERE g.id = :id
     """)
     Optional<Game> findByIdWithTeams(UUID id);
+
+    @Query("""
+    SELECT g
+    FROM Game g
+    LEFT JOIN FETCH g.teams
+    WHERE g.code = :code
+    """)
+    Optional<Game> findByCodeWithTeams(String code);
 }

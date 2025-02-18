@@ -1,9 +1,12 @@
 package be.kdg.bookaneers.services;
 
 import be.kdg.bookaneers.domain.Game;
+import be.kdg.bookaneers.domain.GameType;
 import be.kdg.bookaneers.domain.Team;
 import be.kdg.bookaneers.domain.TeamRole;
 import be.kdg.bookaneers.dto.GameDto;
+import be.kdg.bookaneers.dto.GameRequestDto;
+import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.repositories.GameRepository;
 import be.kdg.bookaneers.repositories.TeamRepository;
@@ -11,7 +14,6 @@ import be.kdg.bookaneers.repositories.TextRepository;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -49,20 +51,34 @@ public class GameService {
         gameRepository.deleteById(id);
     }
 
-    public GameDto create(UUID textId) {
-        return textRepository.findById(textId).map(text -> {
+    public GameDto create(GameRequestDto gameRequestDto) {
+        return textRepository.findById(gameRequestDto.textId()).map(text -> {
             var teacher = new Team();
             teacher.setRole(TeamRole.TEACHER);
             teacher.setScore(0);
             teacher.setPlayerCount(1);
             teamRepository.save(teacher);
 
+            var bookaneers = new Team();
+            bookaneers.setRole(TeamRole.BOOKANEERS);
+            bookaneers.setScore(0);
+            bookaneers.setPlayerCount(0);
+            teamRepository.save(bookaneers);
+
             var game = new Game();
             game.setText(text);
             game.setCode(generateCode());
-            game.setTeams(List.of(teacher));
-            return mapperService.mapToGameDto(gameRepository.save(game));
-        }).orElseThrow(() -> new NotFoundException("unable to create new Game: text with ID " + textId + " does not exist"));
+            game.setTeams(List.of(teacher, bookaneers));
+            game.setType(gameRequestDto.gameType());
+            game = gameRepository.save(game);
+
+            teacher.setGame(game);
+            teamRepository.save(teacher);
+            bookaneers.setGame(game);
+            teamRepository.save(bookaneers);
+
+            return mapperService.mapToGameDto(game);
+        }).orElseThrow(() -> new NotFoundException("unable to create new Game: text with ID " + gameRequestDto.textId() + " does not exist"));
     }
 
     private static String generateCode() {
@@ -73,5 +89,16 @@ public class GameService {
         }
         sb.insert(4, "-");
         return sb.toString();
+    }
+
+    public GameDto join(String code) {
+        return gameRepository.findByCodeWithTeams(code).map(game -> {
+            if (game.getType() == GameType.SINGLE_PLAYER) throw new BadRequestException("spel " + code + " is enkel speler");
+            var bookaneers = game.getTeams().stream().filter(team -> team.getRole().equals(TeamRole.BOOKANEERS)).toList();
+            var bookaneersTeam = bookaneers.get(0);
+            bookaneersTeam.setPlayerCount(bookaneersTeam.getPlayerCount() + 1);
+            teamRepository.save(bookaneersTeam);
+            return mapperService.mapToGameDto(gameRepository.save(game));
+        }).orElseThrow(() -> new BadRequestException("ongeldige code: " + code));
     }
 }

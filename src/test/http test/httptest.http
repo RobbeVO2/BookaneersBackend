@@ -15,4 +15,13 @@ Content-Type: application/json
 }
 
 ###
-POST http://localhost:8080/api/games?textId=515c7aae-c915-4805-853e-48f919d0c3e2
+POST http://localhost:8080/api/games
+Content-Type: application/json
+
+{
+  "textId": "515c7aae-c915-4805-853e-48f919d0c3e2",
+  "gameType": "MULTIPLAYER"
+}
+
+###
+PUT http://localhost:8080/api/games/join/GUKM-QINC

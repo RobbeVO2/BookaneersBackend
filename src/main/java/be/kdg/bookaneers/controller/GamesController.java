@@ -1,6 +1,8 @@
 package be.kdg.bookaneers.controller;
 
 import be.kdg.bookaneers.dto.GameDto;
+import be.kdg.bookaneers.dto.GameRequestDto;
+import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.services.GameService;
 import lombok.extern.slf4j.Slf4j;
@@ -31,12 +33,22 @@ public class GamesController {
     }
 
     @PostMapping
-    public ResponseEntity<GameDto> createGame(@RequestParam UUID textId) {
+    public ResponseEntity<GameDto> createGame(@RequestBody GameRequestDto gameRequestDto) {
         try {
-            return ResponseEntity.ok(service.create(textId));
+            return ResponseEntity.ok(service.create(gameRequestDto));
         } catch (NotFoundException e) {
             log.error(e.getMessage());
             return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PutMapping("/join/{code}")
+    public ResponseEntity<GameDto> joinGame(@PathVariable String code) {
+        try {
+            return ResponseEntity.ok(service.join(code));
+        } catch (BadRequestException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.badRequest().build();
         }
     }
 }
