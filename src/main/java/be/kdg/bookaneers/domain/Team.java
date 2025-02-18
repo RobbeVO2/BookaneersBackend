@@ -17,5 +17,6 @@ public class Team {
     private int score;
     @ManyToOne
     private Game game;
+    private TeamRole role;
 }
 

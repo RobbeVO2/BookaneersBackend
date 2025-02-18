@@ -25,7 +25,7 @@ public class ExercisesController {
     }
     @PostMapping("/create")
     public ExerciseDto createExerciseFromWord(@RequestBody ExerciseRequestDto requestDto) {
-        return exerciseService.createExerciseFromWord(requestDto.word(), requestDto.textId());
+        return exerciseService.createExerciseFromWord(requestDto.word(), requestDto.gameId());
     }
 
 }
