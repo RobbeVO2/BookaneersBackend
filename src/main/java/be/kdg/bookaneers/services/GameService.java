@@ -14,6 +14,7 @@ import be.kdg.bookaneers.repositories.TextRepository;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -53,29 +54,35 @@ public class GameService {
 
     public GameDto create(GameRequestDto gameRequestDto) {
         return textRepository.findById(gameRequestDto.textId()).map(text -> {
-            var teacher = new Team();
-            teacher.setRole(TeamRole.TEACHER);
-            teacher.setScore(0);
-            teacher.setPlayerCount(1);
-            teamRepository.save(teacher);
+            var teams = new ArrayList<Team>();
+
+            if (gameRequestDto.gameType().equals(GameType.MULTIPLAYER)) {
+                var teacher = new Team();
+                teacher.setRole(TeamRole.TEACHER);
+                teacher.setScore(0);
+                teacher.setPlayerCount(1);
+                teamRepository.save(teacher);
+                teams.add(teacher);
+            }
 
             var bookaneers = new Team();
             bookaneers.setRole(TeamRole.BOOKANEERS);
             bookaneers.setScore(0);
             bookaneers.setPlayerCount(0);
             teamRepository.save(bookaneers);
+            teams.add(bookaneers);
 
             var game = new Game();
             game.setText(text);
             game.setCode(generateCode());
-            game.setTeams(List.of(teacher, bookaneers));
+            game.setTeams(teams);
             game.setType(gameRequestDto.gameType());
             game = gameRepository.save(game);
 
-            teacher.setGame(game);
-            teamRepository.save(teacher);
-            bookaneers.setGame(game);
-            teamRepository.save(bookaneers);
+            for (var team:teams) {
+                team.setGame(game);
+                teamRepository.save(team);
+            }
 
             return mapperService.mapToGameDto(game);
         }).orElseThrow(() -> new NotFoundException("unable to create new Game: text with ID " + gameRequestDto.textId() + " does not exist"));
