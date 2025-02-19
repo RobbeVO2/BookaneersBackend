@@ -20,6 +20,7 @@ public class Exercise {
     private List<String> synonyms;
     private char[] guessedLetters;
     @OneToMany(mappedBy = "exercise")
+    @OrderColumn(name = "position")
     private List<Letter> letters;
     @ManyToOne
     private Game game;
