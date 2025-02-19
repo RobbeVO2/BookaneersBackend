@@ -5,7 +5,7 @@ import be.kdg.bookaneers.domain.Team;
 import be.kdg.bookaneers.domain.Text;
 import be.kdg.bookaneers.dto.GameDto;
 import be.kdg.bookaneers.dto.TeamDto;
-import be.kdg.bookaneers.dto.TextDto;
+import be.kdg.bookaneers.dto.TextDataDto;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -13,8 +13,8 @@ import java.util.List;
 
 @Service
 public class MapperService {
-    public TextDto mapToTextDto(Text text) {
-        return new TextDto(text.getTitle(), text.getContent());
+    public TextDataDto mapToTextDto(Text text) {
+        return new TextDataDto(text.getTitle(), text.getContent());
     }
 
     public List<TeamDto> mapToTeamDtos(List<Team> teams) {

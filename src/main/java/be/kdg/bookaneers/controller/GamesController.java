@@ -32,7 +32,7 @@ public class GamesController {
     }
 
     @PostMapping
-    public ResponseEntity<GameDto> createGame(@RequestBody GameRequestDto gameRequestDto) {
+    public ResponseEntity<UUID> createGame(@RequestBody GameRequestDto gameRequestDto) {
         try {
             return ResponseEntity.ok(service.create(gameRequestDto));
         } catch (NotFoundException e) {

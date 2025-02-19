@@ -52,7 +52,7 @@ public class GameService {
         gameRepository.deleteById(id);
     }
 
-    public GameDto create(GameRequestDto gameRequestDto) {
+    public UUID create(GameRequestDto gameRequestDto) {
         return textRepository.findById(gameRequestDto.textId()).map(text -> {
             var teams = new ArrayList<Team>();
 
@@ -84,7 +84,12 @@ public class GameService {
                 teamRepository.save(team);
             }
 
-            return mapperService.mapToGameDto(game);
+            var textGames = text.getGames();
+            textGames.add(game);
+
+            textRepository.save(text);
+
+            return game.getId();
         }).orElseThrow(() -> new NotFoundException("unable to create new Game: text with ID " + gameRequestDto.textId() + " does not exist"));
     }
 
