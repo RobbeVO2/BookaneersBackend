@@ -1,14 +1,21 @@
 package be.kdg.bookaneers.services;
 
 import be.kdg.bookaneers.domain.Game;
+import be.kdg.bookaneers.domain.GameType;
+import be.kdg.bookaneers.domain.Team;
+import be.kdg.bookaneers.domain.TeamRole;
 import be.kdg.bookaneers.dto.GameDto;
+import be.kdg.bookaneers.dto.GameRequestDto;
+import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.repositories.GameRepository;
+import be.kdg.bookaneers.repositories.TeamRepository;
 import be.kdg.bookaneers.repositories.TextRepository;
 import org.springframework.stereotype.Service;
 
+import java.security.SecureRandom;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -16,11 +23,15 @@ public class GameService {
 
     private final GameRepository gameRepository;
     private final TextRepository textRepository;
+    private final TeamRepository teamRepository;
     private final MapperService mapperService;
+    private static final String ALPHA_NUMERIC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    private static final SecureRandom RANDOM = new SecureRandom();
 
-    public GameService(GameRepository gameRepository, TextRepository textRepository, MapperService mapperService) {
+    public GameService(GameRepository gameRepository, TextRepository textRepository, TeamRepository teamRepository, MapperService mapperService) {
         this.gameRepository = gameRepository;
         this.textRepository = textRepository;
+        this.teamRepository = teamRepository;
         this.mapperService = mapperService;
     }
 
@@ -37,11 +48,69 @@ public class GameService {
         }).orElseThrow(() -> new NotFoundException("no game with ID: " + id));
     }
 
-    public Game save(Game game) {
-        return gameRepository.save(game);
-    }
-
     public void deleteById(UUID id) {
         gameRepository.deleteById(id);
+    }
+
+    public UUID create(GameRequestDto gameRequestDto) {
+        return textRepository.findById(gameRequestDto.textId()).map(text -> {
+            var teams = new ArrayList<Team>();
+
+            if (gameRequestDto.gameType().equals(GameType.MULTIPLAYER)) {
+                var teacher = new Team();
+                teacher.setRole(TeamRole.TEACHER);
+                teacher.setScore(0);
+                teacher.setPlayerCount(1);
+                teamRepository.save(teacher);
+                teams.add(teacher);
+            }
+
+            var bookaneers = new Team();
+            bookaneers.setRole(TeamRole.BOOKANEERS);
+            bookaneers.setScore(0);
+            bookaneers.setPlayerCount(0);
+            teamRepository.save(bookaneers);
+            teams.add(bookaneers);
+
+            var game = new Game();
+            game.setText(text);
+            game.setCode(generateCode());
+            game.setTeams(teams);
+            game.setType(gameRequestDto.gameType());
+            game = gameRepository.save(game);
+
+            for (var team:teams) {
+                team.setGame(game);
+                teamRepository.save(team);
+            }
+
+            var textGames = text.getGames();
+            textGames.add(game);
+
+            textRepository.save(text);
+
+            return game.getId();
+        }).orElseThrow(() -> new NotFoundException("unable to create new Game: text with ID " + gameRequestDto.textId() + " does not exist"));
+    }
+
+    private static String generateCode() {
+        StringBuilder sb = new StringBuilder(4);
+        for (int j = 0; j < 8; j++) {
+            int index = RANDOM.nextInt(ALPHA_NUMERIC.length());
+            sb.append(ALPHA_NUMERIC.charAt(index));
+        }
+        sb.insert(4, "-");
+        return sb.toString();
+    }
+
+    public UUID join(String code) {
+        return gameRepository.findByCodeWithTeams(code).map(game -> {
+            if (game.getType() == GameType.SINGLE_PLAYER) throw new BadRequestException("spel " + code + " is enkel speler");
+            var bookaneers = game.getTeams().stream().filter(team -> team.getRole().equals(TeamRole.BOOKANEERS)).toList();
+            var bookaneersTeam = bookaneers.get(0);
+            bookaneersTeam.setPlayerCount(bookaneersTeam.getPlayerCount() + 1);
+            teamRepository.save(bookaneersTeam);
+            return gameRepository.save(game).getId();
+        }).orElseThrow(() -> new BadRequestException("ongeldige code: " + code));
     }
 }

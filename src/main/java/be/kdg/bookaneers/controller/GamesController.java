@@ -1,14 +1,13 @@
 package be.kdg.bookaneers.controller;
 
 import be.kdg.bookaneers.dto.GameDto;
+import be.kdg.bookaneers.dto.GameRequestDto;
+import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.services.GameService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -29,6 +28,26 @@ public class GamesController {
         } catch (NotFoundException e) {
             log.error(e.getMessage());
             return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PostMapping
+    public ResponseEntity<UUID> createGame(@RequestBody GameRequestDto gameRequestDto) {
+        try {
+            return ResponseEntity.ok(service.create(gameRequestDto));
+        } catch (NotFoundException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PutMapping("/join/{code}")
+    public ResponseEntity<UUID> joinGame(@PathVariable String code) {
+        try {
+            return ResponseEntity.ok(service.join(code));
+        } catch (BadRequestException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.badRequest().build();
         }
     }
 }
