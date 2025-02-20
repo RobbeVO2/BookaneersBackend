@@ -15,6 +15,7 @@ public class Game {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
+    @Column(unique = true)
     private String code;
     @OneToMany(mappedBy = "game")
     private List<Exercise> exercises;
@@ -23,4 +24,5 @@ public class Game {
     private List<Team> teams;
     @ManyToOne
     private Text text;
+    private GameType type;
 }
