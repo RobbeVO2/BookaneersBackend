@@ -1,4 +1,6 @@
 package be.kdg.bookaneers.dto;
 
-public record TextDto(String title, String content) {
+import java.util.UUID;
+
+public record TextDto(String title, String content, UUID id) {
 }
