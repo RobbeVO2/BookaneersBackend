@@ -27,5 +27,10 @@ public class ExercisesController {
     public ExerciseDto createExerciseFromWord(@RequestBody ExerciseRequestDto requestDto) {
         return exerciseService.createExerciseFromWord(requestDto.word(), requestDto.gameId());
     }
+    @PostMapping("/{exerciseId}/guess")
+    public ResponseEntity<ExerciseDto> guessLetter(@PathVariable UUID exerciseId, @RequestParam char letter) {
+        ExerciseDto exerciseDto = exerciseService.guessLetter(exerciseId, letter);
+        return ResponseEntity.ok(exerciseDto);
+    }
 
 }
