@@ -42,7 +42,7 @@ public class GamesController {
     }
 
     @PutMapping("/join/{code}")
-    public ResponseEntity<GameDto> joinGame(@PathVariable String code) {
+    public ResponseEntity<UUID> joinGame(@PathVariable String code) {
         try {
             return ResponseEntity.ok(service.join(code));
         } catch (BadRequestException e) {

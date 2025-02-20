@@ -103,14 +103,14 @@ public class GameService {
         return sb.toString();
     }
 
-    public GameDto join(String code) {
+    public UUID join(String code) {
         return gameRepository.findByCodeWithTeams(code).map(game -> {
             if (game.getType() == GameType.SINGLE_PLAYER) throw new BadRequestException("spel " + code + " is enkel speler");
             var bookaneers = game.getTeams().stream().filter(team -> team.getRole().equals(TeamRole.BOOKANEERS)).toList();
             var bookaneersTeam = bookaneers.get(0);
             bookaneersTeam.setPlayerCount(bookaneersTeam.getPlayerCount() + 1);
             teamRepository.save(bookaneersTeam);
-            return mapperService.mapToGameDto(gameRepository.save(game));
+            return gameRepository.save(game).getId();
         }).orElseThrow(() -> new BadRequestException("ongeldige code: " + code));
     }
 }

@@ -24,6 +24,6 @@ public class MapperService {
     }
 
     public GameDto mapToGameDto(Game game) {
-        return new GameDto(mapToTextDto(game.getText()), mapToTeamDtos(game.getTeams()), game.getCode());
+        return new GameDto(mapToTextDto(game.getText()), mapToTeamDtos(game.getTeams()), game.getCode(), game.getType());
     }
 }
