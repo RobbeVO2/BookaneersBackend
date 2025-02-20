@@ -69,6 +69,7 @@ public class ExerciseService {
             Exercise exercise = new Exercise();
             exercise.setFlowerStage(Stage.EMPTY);
             exercise.setSentence(sentenceWithWord);
+            exercise.setGuessedLetters(new char[0]);
             List<Letter> letters = new ArrayList<>();
             for (char c : word.toCharArray()) {
                 Letter letter= new Letter(c, false);
@@ -102,6 +103,27 @@ public class ExerciseService {
 
         return sentenceWithWord.replace(word, "_");
     }
+
+    public ExerciseDto guessLetter(UUID exerciseId, char letter) {
+        Exercise exercise = exerciseRepository.findById(exerciseId)
+                .orElseThrow(() -> new NotFoundException("Exercise not found with ID: " + exerciseId));
+
+        for (Letter l : exercise.getLetters()) {
+            if (l.getCharacter() == letter) {
+                l.setFound(true);
+            }
+        }
+
+        char[] guessedLetters = exercise.getGuessedLetters();
+        char[] newGuessedLetters = Arrays.copyOf(guessedLetters, guessedLetters.length + 1);
+        newGuessedLetters[guessedLetters.length] = letter;
+        exercise.setGuessedLetters(newGuessedLetters);
+
+        exerciseRepository.save(exercise);
+
+        return convertToDto(exercise);
+    }
+
     private ExerciseDto convertToDto(Exercise exercise) {
         List<LetterDto> letterDtos = exercise.getLetters().stream()
                 .map(letter -> new LetterDto(letter.getCharacter(), letter. isFound()))
