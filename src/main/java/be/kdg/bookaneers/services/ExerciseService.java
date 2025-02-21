@@ -67,7 +67,7 @@ public class ExerciseService {
         var optGame = gameRepository.findByIdWithText(gameId);
         if (optGame.isPresent()) {
             var game = optGame.get();
-            String sentenceWithWord = findSentenceContainingWord(word, optText.get());
+            String sentenceWithWord = findSentenceContainingWord(word, game.getText());
             String lowerCaseWord = word.toLowerCase();
             Exercise exercise = new Exercise();
             exercise.setGame(game);
