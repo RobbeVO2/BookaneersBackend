@@ -9,6 +9,7 @@ import be.kdg.bookaneers.dto.LetterDto;
 import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.repositories.ExerciseRepository;
+import be.kdg.bookaneers.repositories.GameRepository;
 import be.kdg.bookaneers.repositories.LetterRepository;
 import be.kdg.bookaneers.repositories.TextRepository;
 import org.springframework.stereotype.Service;
@@ -21,14 +22,14 @@ public class ExerciseService {
 
     private final ExerciseRepository exerciseRepository;
     private final ChatService chatService;
-    private final TextRepository textRepository;
+    private final GameRepository gameRepository;
     private final LetterRepository letterRepository;
     private static final Stage[] STAGES = Stage.values();
 
-    public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService, TextRepository textRepository, LetterRepository letterRepository) {
+    public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService, TextRepository textRepository, GameRepository gameRepository, LetterRepository letterRepository) {
         this.exerciseRepository = exerciseRepository;
         this.chatService = chatService;
-        this.textRepository = textRepository;
+        this.gameRepository = gameRepository;
         this.letterRepository = letterRepository;
     }
 
@@ -63,11 +64,13 @@ public class ExerciseService {
 
 
     public ExerciseDto createExerciseFromWord(String word, UUID gameId) {
-        var optText = textRepository.findByGameId(gameId);
-        if (optText.isPresent()) {
+        var optGame = gameRepository.findByIdWithText(gameId);
+        if (optGame.isPresent()) {
+            var game = optGame.get();
             String sentenceWithWord = findSentenceContainingWord(word, optText.get());
             String lowerCaseWord = word.toLowerCase();
             Exercise exercise = new Exercise();
+            exercise.setGame(game);
             exercise.setFlowerStage(Stage.EMPTY);
             exercise.setSentence(sentenceWithWord);
             exercise.setGuessedLetters(new char[0]);
@@ -89,13 +92,17 @@ public class ExerciseService {
                 letterRepository.save(letter);
             });
 
+            var gameExercises = game.getExercises();
+            gameExercises.add(savedExercise);
+            gameRepository.save(game);
+
             return convertToDto(savedExercise);
         }
         throw new NotFoundException("Game with ID: " + gameId + " does not have a text");
     }
 
 
-    private String findSentenceContainingWord(String word, Text text) {
+    private String findSentenceContainingWord(String word, Text text) throws BadRequestException {
         String[] sentences = text.getContent().split("\\. ");
         String sentenceWithWord = Arrays.stream(sentences)
                 .filter(sentence -> sentence.contains(word))

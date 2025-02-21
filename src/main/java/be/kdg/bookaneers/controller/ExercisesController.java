@@ -2,12 +2,16 @@ package be.kdg.bookaneers.controller;
 
 import be.kdg.bookaneers.dto.ExerciseDto;
 import be.kdg.bookaneers.dto.ExerciseRequestDto;
+import be.kdg.bookaneers.exceptions.BadRequestException;
+import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.services.ExerciseService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/exercises")
 public class ExercisesController {
@@ -24,8 +28,16 @@ public class ExercisesController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
     @PostMapping("/create")
-    public ExerciseDto createExerciseFromWord(@RequestBody ExerciseRequestDto requestDto) {
-        return exerciseService.createExerciseFromWord(requestDto.word(), requestDto.gameId());
+    public ResponseEntity<ExerciseDto> createExerciseFromWord(@RequestBody ExerciseRequestDto requestDto) {
+        try {
+            return ResponseEntity.ok(exerciseService.createExerciseFromWord(requestDto.word(), requestDto.gameId()));
+        } catch (NotFoundException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.notFound().build();
+        } catch (BadRequestException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
     }
     @PostMapping("/{exerciseId}/guess")
     public ResponseEntity<ExerciseDto> guessLetter(@PathVariable UUID exerciseId, @RequestParam char letter) {
