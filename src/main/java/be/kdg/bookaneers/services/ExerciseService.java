@@ -23,6 +23,7 @@ public class ExerciseService {
     private final ChatService chatService;
     private final TextRepository textRepository;
     private final LetterRepository letterRepository;
+    private static final Stage[] STAGES = Stage.values();
 
     public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService, TextRepository textRepository, LetterRepository letterRepository) {
         this.exerciseRepository = exerciseRepository;
@@ -139,4 +140,21 @@ public class ExerciseService {
         );
     }
 
+    public Stage getNextStage(Stage currentStage) {
+        int nextIndex = Math.min(currentStage.ordinal() + 1, STAGES.length - 1);
+        return STAGES[nextIndex];
+    }
+
+    public ExerciseDto updateFlowerStage(UUID exerciseId) {
+        Exercise exercise = exerciseRepository.findById(exerciseId)
+                .orElseThrow(() -> new NotFoundException("Exercise not found with ID: " + exerciseId));
+
+        Stage currentStage = exercise.getFlowerStage();
+        Stage newStage = getNextStage(currentStage);
+        exercise.setFlowerStage(newStage);
+
+        exerciseRepository.save(exercise);
+
+        return convertToDto(exercise);
+    }
 }
