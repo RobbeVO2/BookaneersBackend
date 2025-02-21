@@ -65,20 +65,20 @@ public class ExerciseService {
         var optText = textRepository.findByGameId(gameId);
         if (optText.isPresent()) {
             String sentenceWithWord = findSentenceContainingWord(word, optText.get());
-
+            String lowerCaseWord = word.toLowerCase();
             Exercise exercise = new Exercise();
             exercise.setFlowerStage(Stage.EMPTY);
             exercise.setSentence(sentenceWithWord);
             exercise.setGuessedLetters(new char[0]);
             List<Letter> letters = new ArrayList<>();
-            for (char c : word.toCharArray()) {
+            for (char c : lowerCaseWord.toCharArray()) {
                 Letter letter= new Letter(c, false);
                 letters.add(letter);
             }
             letterRepository.saveAll(letters);
             exercise.setLetters(letters);
 
-            String synonyms = chatService.synonym(word);
+            String synonyms = chatService.synonym(lowerCaseWord);
             exercise.setSynonyms(List.of(synonyms.split(", ")));
 
             Exercise savedExercise = exerciseRepository.save(exercise);

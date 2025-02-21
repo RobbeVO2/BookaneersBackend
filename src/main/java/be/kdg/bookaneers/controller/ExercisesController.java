@@ -32,5 +32,4 @@ public class ExercisesController {
         ExerciseDto exerciseDto = exerciseService.guessLetter(exerciseId, letter);
         return ResponseEntity.ok(exerciseDto);
     }
-
 }
