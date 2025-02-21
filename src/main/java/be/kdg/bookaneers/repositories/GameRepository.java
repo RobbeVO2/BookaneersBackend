@@ -25,4 +25,12 @@ public interface GameRepository extends JpaRepository<Game, UUID> {
     WHERE g.code = :code
     """)
     Optional<Game> findByCodeWithTeams(String code);
+
+    @Query("""
+    SELECT g
+    FROM Game g
+    LEFT JOIN FETCH g.text
+    WHERE g.id = :id
+    """)
+    Optional<Game> findByIdWithText(UUID id);
 }
