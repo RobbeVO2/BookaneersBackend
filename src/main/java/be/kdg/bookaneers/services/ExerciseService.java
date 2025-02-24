@@ -24,6 +24,7 @@ public class ExerciseService {
     private final ChatService chatService;
     private final GameRepository gameRepository;
     private final LetterRepository letterRepository;
+    private static final Stage[] STAGES = Stage.values();
 
     public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService, TextRepository textRepository, GameRepository gameRepository, LetterRepository letterRepository) {
         this.exerciseRepository = exerciseRepository;
@@ -62,26 +63,26 @@ public class ExerciseService {
     }
 
 
-    public ExerciseDto createExerciseFromWord(String word, UUID gameId) throws NotFoundException, BadRequestException {
+    public ExerciseDto createExerciseFromWord(String word, UUID gameId) {
         var optGame = gameRepository.findByIdWithText(gameId);
         if (optGame.isPresent()) {
             var game = optGame.get();
             String sentenceWithWord = findSentenceContainingWord(word, game.getText());
-
+            String lowerCaseWord = word.toLowerCase();
             Exercise exercise = new Exercise();
             exercise.setGame(game);
             exercise.setFlowerStage(Stage.EMPTY);
             exercise.setSentence(sentenceWithWord);
             exercise.setGuessedLetters(new char[0]);
             List<Letter> letters = new ArrayList<>();
-            for (char c : word.toCharArray()) {
+            for (char c : lowerCaseWord.toCharArray()) {
                 Letter letter= new Letter(c, false);
                 letters.add(letter);
             }
             letterRepository.saveAll(letters);
             exercise.setLetters(letters);
 
-            String synonyms = chatService.synonym(word);
+            String synonyms = chatService.synonym(lowerCaseWord);
             exercise.setSynonyms(List.of(synonyms.split(", ")));
 
             Exercise savedExercise = exerciseRepository.save(exercise);
@@ -146,4 +147,21 @@ public class ExerciseService {
         );
     }
 
+    public Stage getNextStage(Stage currentStage) {
+        int nextIndex = Math.min(currentStage.ordinal() + 1, STAGES.length - 1);
+        return STAGES[nextIndex];
+    }
+
+    public ExerciseDto updateFlowerStage(UUID exerciseId) {
+        Exercise exercise = exerciseRepository.findById(exerciseId)
+                .orElseThrow(() -> new NotFoundException("Exercise not found with ID: " + exerciseId));
+
+        Stage currentStage = exercise.getFlowerStage();
+        Stage newStage = getNextStage(currentStage);
+        exercise.setFlowerStage(newStage);
+
+        exerciseRepository.save(exercise);
+
+        return convertToDto(exercise);
+    }
 }
