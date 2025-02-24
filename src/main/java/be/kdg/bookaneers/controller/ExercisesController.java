@@ -44,5 +44,9 @@ public class ExercisesController {
         ExerciseDto exerciseDto = exerciseService.guessLetter(exerciseId, letter);
         return ResponseEntity.ok(exerciseDto);
     }
-
+    @PutMapping("/{exerciseId}/flowerStage")
+    public ResponseEntity<ExerciseDto> updateFlowerStage(@PathVariable UUID exerciseId) {
+        ExerciseDto exerciseDto = exerciseService.updateFlowerStage(exerciseId);
+        return ResponseEntity.ok(exerciseDto);
+    }
 }
