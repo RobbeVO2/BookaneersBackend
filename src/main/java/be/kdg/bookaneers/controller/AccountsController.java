@@ -1,16 +1,14 @@
 package be.kdg.bookaneers.controller;
 
 import be.kdg.bookaneers.dto.AccountDto;
+import be.kdg.bookaneers.dto.RegisterAccountDto;
 import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.services.AccountService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/api/accounts")
@@ -29,6 +27,16 @@ public class AccountsController {
         } catch (NotFoundException e) {
             log.error(e.getMessage());
             return ResponseEntity.notFound().build();
+        } catch (BadRequestException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
+    @PutMapping
+    public ResponseEntity<AccountDto> registerAccount(@RequestBody RegisterAccountDto accountDto) {
+        try {
+            return ResponseEntity.ok(service.registerOrUpdateAccount(accountDto));
         } catch (BadRequestException e) {
             log.error(e.getMessage());
             return ResponseEntity.badRequest().build();
