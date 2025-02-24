@@ -38,6 +38,13 @@ VALUES
     (gen_random_uuid(), 'r', false, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1)),
     (gen_random_uuid(), 'd', true, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1));
 
+-- Insert data into the user table
+INSERT INTO account (id, name, password, role)
+VALUES
+    (gen_random_uuid(), 'Robbe van Osselaer', 'Robbe123', 1),
+    (gen_random_uuid(), 'Milan Marschang', 'Milan123', 1),
+    (gen_random_uuid(), 'Gert Janssens', 'Gert123', 0);
+
 -- Insert data into the exercise_synonyms table
 INSERT INTO exercise_synonyms (exercise_id, synonyms)
 VALUES

@@ -1,9 +1,9 @@
 package be.kdg.bookaneers.services;
 
 import be.kdg.bookaneers.domain.Game;
-import be.kdg.bookaneers.domain.GameType;
+import be.kdg.bookaneers.domain.enums.GameType;
 import be.kdg.bookaneers.domain.Team;
-import be.kdg.bookaneers.domain.TeamRole;
+import be.kdg.bookaneers.domain.enums.TeamRole;
 import be.kdg.bookaneers.dto.GameDto;
 import be.kdg.bookaneers.dto.GameRequestDto;
 import be.kdg.bookaneers.exceptions.BadRequestException;
