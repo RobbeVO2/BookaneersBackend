@@ -36,7 +36,17 @@ public class AccountsController {
     @PutMapping
     public ResponseEntity<AccountDto> registerAccount(@RequestBody RegisterAccountDto accountDto) {
         try {
-            return ResponseEntity.ok(service.registerOrUpdateAccount(accountDto));
+            return ResponseEntity.ok(service.registerAccount(accountDto));
+        } catch (BadRequestException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
+    @PutMapping("/{name}")
+    public ResponseEntity<AccountDto> restorePassword(@PathVariable String name, @RequestBody String password) {
+        try {
+            return ResponseEntity.ok(service.restorePassword(name, password));
         } catch (BadRequestException e) {
             log.error(e.getMessage());
             return ResponseEntity.badRequest().build();

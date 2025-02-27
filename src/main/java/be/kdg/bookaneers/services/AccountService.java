@@ -31,23 +31,23 @@ public class AccountService {
         return mapperService.mapToAccountDto(account);
     }
 
-    public AccountDto registerOrUpdateAccount(RegisterAccountDto accountDto) {
-        return repo.findAccountByNameIgnoreCase(accountDto.name())
-                .map(account -> updateAccount(account, accountDto))
-                .orElseGet(() -> registerAccount(accountDto));
+    public AccountDto registerAccount(RegisterAccountDto accountDto) {
+        var optAccount = repo.findAccountByNameIgnoreCase(accountDto.name());
+        if (optAccount.isEmpty()) {
+            var account = new Account();
+            account.setPassword(accountDto.password());
+            account.setName(accountDto.name());
+            account.setRole(accountDto.role());
+            return mapperService.mapToAccountDto(repo.save(account));
+        }
+        throw new BadRequestException("account for " + accountDto.name() + " already exists");
     }
 
-    private AccountDto updateAccount(Account account, RegisterAccountDto accountDto) {
-        account.setRole(accountDto.role());
-        account.setPassword(accountDto.password());
-        return mapperService.mapToAccountDto(repo.save(account));
-    }
-
-    private AccountDto registerAccount(RegisterAccountDto accountDto) {
-        var account = new Account();
-        account.setPassword(accountDto.password());
-        account.setName(accountDto.name());
-        account.setRole(accountDto.role());
-        return mapperService.mapToAccountDto(repo.save(account));
+    public AccountDto restorePassword(String name, String password) {
+        return repo.findAccountByNameIgnoreCase(name)
+                .map(account -> {
+                    account.setPassword(password);
+                    return mapperService.mapToAccountDto(repo.save(account));
+                }).orElseThrow(() -> new NotFoundException("account with name " + name + " not found"));
     }
 }
