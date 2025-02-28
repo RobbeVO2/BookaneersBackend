@@ -26,12 +26,14 @@ public class TextController {
     public ResponseEntity<List<TextDto>> getAllText() {
         return ResponseEntity.ok(textService.getAllTexts());
     }
+
     @GetMapping("/{id}")
     public ResponseEntity<TextDataDto> getTextById(@PathVariable UUID id) {
         return textService.getTextById(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
+
     @PostMapping
     public ResponseEntity<String> createText(@RequestBody TextDataDto textDto) {
         try {
