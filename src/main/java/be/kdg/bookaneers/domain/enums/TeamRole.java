@@ -1,4 +1,4 @@
-package be.kdg.bookaneers.domain;
+package be.kdg.bookaneers.domain.enums;
 
 public enum TeamRole {
     BOOKANEERS,

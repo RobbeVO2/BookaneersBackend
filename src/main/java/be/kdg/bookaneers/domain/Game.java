@@ -1,5 +1,6 @@
 package be.kdg.bookaneers.domain;
 
+import be.kdg.bookaneers.domain.enums.GameType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;

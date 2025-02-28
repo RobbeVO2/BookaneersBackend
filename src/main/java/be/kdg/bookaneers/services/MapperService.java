@@ -1,8 +1,10 @@
 package be.kdg.bookaneers.services;
 
+import be.kdg.bookaneers.domain.Account;
 import be.kdg.bookaneers.domain.Game;
 import be.kdg.bookaneers.domain.Team;
 import be.kdg.bookaneers.domain.Text;
+import be.kdg.bookaneers.dto.AccountDto;
 import be.kdg.bookaneers.dto.GameDto;
 import be.kdg.bookaneers.dto.TeamDto;
 import be.kdg.bookaneers.dto.TextDataDto;
@@ -25,5 +27,9 @@ public class MapperService {
 
     public GameDto mapToGameDto(Game game) {
         return new GameDto(mapToTextDto(game.getText()), mapToTeamDtos(game.getTeams()), game.getCode(), game.getType());
+    }
+
+    public AccountDto mapToAccountDto(Account account) {
+        return new AccountDto(account.getName(), account.getRole());
     }
 }

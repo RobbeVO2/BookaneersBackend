@@ -1,6 +1,6 @@
 package be.kdg.bookaneers.dto;
 
-import be.kdg.bookaneers.domain.Stage;
+import be.kdg.bookaneers.domain.enums.Stage;
 
 import java.util.List;
 import java.util.UUID;
