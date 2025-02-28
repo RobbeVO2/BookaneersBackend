@@ -9,6 +9,8 @@ import be.kdg.bookaneers.repositories.AccountRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @Slf4j
 public class AccountService {
@@ -40,8 +42,12 @@ public class AccountService {
             account.setRole(accountDto.role());
             return mapperService.mapToAccountDto(repo.save(account));
         }
-        var account = optAccount.get();
+        return changeRoleAccount(accountDto, optAccount.get());
+    }
+
+    private AccountDto changeRoleAccount(RegisterAccountDto accountDto, Account account) {
         if (account.getRole().equals(accountDto.role())) throw new BadRequestException("account for " + accountDto.name() + " already exists");
+        if (!account.getPassword().equals(accountDto.password())) throw new BadRequestException("unable to pro-/demote account: wrong password: " + accountDto.password());
         account.setRole(accountDto.role());
         return mapperService.mapToAccountDto(repo.save(account));
     }
