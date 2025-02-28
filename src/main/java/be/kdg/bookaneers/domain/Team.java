@@ -1,5 +1,6 @@
 package be.kdg.bookaneers.domain;
 
+import be.kdg.bookaneers.domain.enums.TeamRole;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

@@ -2,7 +2,7 @@ package be.kdg.bookaneers.services;
 
 import be.kdg.bookaneers.domain.Exercise;
 import be.kdg.bookaneers.domain.Letter;
-import be.kdg.bookaneers.domain.Stage;
+import be.kdg.bookaneers.domain.enums.Stage;
 import be.kdg.bookaneers.domain.Text;
 import be.kdg.bookaneers.dto.ExerciseDto;
 import be.kdg.bookaneers.dto.LetterDto;
