@@ -2,18 +2,19 @@ package be.kdg.bookaneers.controller;
 
 import be.kdg.bookaneers.dto.TextDataDto;
 import be.kdg.bookaneers.dto.TextDto;
+import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.services.TextService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/texts")
+@Slf4j
 public class TextController {
     private final TextService textService;
 
@@ -21,7 +22,7 @@ public class TextController {
         this.textService = textService;
     }
 
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<List<TextDto>> getAllText() {
         return ResponseEntity.ok(textService.getAllTexts());
     }
@@ -30,5 +31,15 @@ public class TextController {
         return textService.getTextById(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+    @PostMapping
+    public ResponseEntity<String> createText(@RequestBody TextDataDto textDto) {
+        try {
+            textService.create(textDto);
+            return ResponseEntity.ok("successfully added text");
+        } catch (BadRequestException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 }
