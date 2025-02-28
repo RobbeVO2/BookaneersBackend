@@ -1,6 +1,6 @@
 package be.kdg.bookaneers.dto;
 
-import be.kdg.bookaneers.domain.GameType;
+import be.kdg.bookaneers.domain.enums.GameType;
 
 import java.util.List;
 
