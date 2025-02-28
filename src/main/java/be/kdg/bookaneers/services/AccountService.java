@@ -40,7 +40,10 @@ public class AccountService {
             account.setRole(accountDto.role());
             return mapperService.mapToAccountDto(repo.save(account));
         }
-        throw new BadRequestException("account for " + accountDto.name() + " already exists");
+        var account = optAccount.get();
+        if (account.getRole().equals(accountDto.role())) throw new BadRequestException("account for " + accountDto.name() + " already exists");
+        account.setRole(accountDto.role());
+        return mapperService.mapToAccountDto(repo.save(account));
     }
 
     public AccountDto restorePassword(String name, String password) {
