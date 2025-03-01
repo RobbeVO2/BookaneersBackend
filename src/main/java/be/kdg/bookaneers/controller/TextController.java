@@ -45,4 +45,15 @@ public class TextController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> editText(@PathVariable UUID id, @RequestBody TextDataDto textDto) {
+        try {
+            textService.updateText(id, textDto);
+            return ResponseEntity.ok("successfully updated text");
+        } catch (NotFoundException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
+    }
 }
