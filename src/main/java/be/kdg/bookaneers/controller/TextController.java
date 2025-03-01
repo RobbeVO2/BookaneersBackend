@@ -56,4 +56,15 @@ public class TextController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         }
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteText(@PathVariable UUID id) {
+        try {
+            textService.deleteById(id);
+            return ResponseEntity.ok("successfully deleted text");
+        } catch (NotFoundException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
+    }
 }

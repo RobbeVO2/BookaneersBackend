@@ -36,8 +36,11 @@ public class TextService {
         return textRepository.save(text);
     }
 
-    public void deleteById(UUID id) {
-        textRepository.deleteById(id);
+    public Text deleteById(UUID id) throws NotFoundException {
+        return textRepository.findById(id).map(text -> {
+            textRepository.deleteById(id);
+            return text;
+        }).orElseThrow(() -> new NotFoundException("unable to find text with id " + id));
     }
 
     public void create(TextDataDto textDto) {
@@ -50,12 +53,12 @@ public class TextService {
         } else throw new BadRequestException("text with title " + textDto.title() + " already exists");
     }
 
-    public Optional<Text> updateText(UUID id, TextDataDto textDto) throws NotFoundException{
+    public Text updateText(UUID id, TextDataDto textDto) throws NotFoundException{
         return textRepository.findById(id)
                 .map(text -> {
                     text.setTitle(textDto.title());
                     text.setContent(textDto.content());
                     return textRepository.save(text);
-                });
+                }).orElseThrow(() -> new NotFoundException("unable to find text with id " + id));
     }
 }

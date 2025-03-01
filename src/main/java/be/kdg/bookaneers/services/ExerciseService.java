@@ -103,11 +103,13 @@ public class ExerciseService {
 
 
     private String findSentenceContainingWord(String word, Text text) throws BadRequestException {
-        String[] sentences = text.getContent().split("[^.\\,:\\n][.?!…]+\\s*|[.?!…]+\\n+");
+        String[] sentences = text.getContent().split("(?<=[.?!…])\\s+|(?<=[.?!…])\\n+");
         String sentenceWithWord = Arrays.stream(sentences)
                 .filter(sentence -> sentence.contains(word))
                 .findFirst()
                 .orElseThrow(() -> new BadRequestException("No sentence found containing the word"));
+
+        sentenceWithWord = sentenceWithWord.replaceAll("[.?!…]$", "").trim();
 
         return sentenceWithWord.replace(word, "_");
     }
