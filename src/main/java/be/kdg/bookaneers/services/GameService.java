@@ -58,7 +58,7 @@ public class GameService {
 
             if (gameRequestDto.gameType().equals(GameType.MULTIPLAYER)) {
                 var teacher = new Team();
-                teacher.setRole(TeamRole.TEACHER);
+                teacher.setRole(TeamRole.LEERKRACHT);
                 teacher.setScore(0);
                 teacher.setPlayerCount(1);
                 teamRepository.save(teacher);
@@ -66,7 +66,7 @@ public class GameService {
             }
 
             var bookaneers = new Team();
-            bookaneers.setRole(TeamRole.BOOKANEERS);
+            bookaneers.setRole(TeamRole.LEESROVERS);
             bookaneers.setScore(0);
             bookaneers.setPlayerCount(0);
             teamRepository.save(bookaneers);
@@ -106,11 +106,34 @@ public class GameService {
     public UUID join(String code) {
         return gameRepository.findByCodeWithTeams(code).map(game -> {
             if (game.getType() == GameType.SINGLE_PLAYER) throw new BadRequestException("spel " + code + " is enkel speler");
-            var bookaneers = game.getTeams().stream().filter(team -> team.getRole().equals(TeamRole.BOOKANEERS)).toList();
+            var bookaneers = game.getTeams().stream().filter(team -> team.getRole().equals(TeamRole.LEESROVERS)).toList();
             var bookaneersTeam = bookaneers.get(0);
             bookaneersTeam.setPlayerCount(bookaneersTeam.getPlayerCount() + 1);
             teamRepository.save(bookaneersTeam);
             return gameRepository.save(game).getId();
         }).orElseThrow(() -> new BadRequestException("ongeldige code: " + code));
+    }
+    public void updateTeamScore(UUID gameId, boolean wordGuessed) {
+        Game game = gameRepository.findByIdWithTeams(gameId)
+                .orElseThrow(() -> new NotFoundException("Game with ID " + gameId + " not found"));
+
+        Team bookaneers = game.getTeams().stream()
+                .filter(team -> team.getRole() == TeamRole.LEESROVERS)
+                .findFirst()
+                .orElseThrow(() -> new NotFoundException("Leesrovers team not found"));
+
+        Team teacher = game.getTeams().stream()
+                .filter(team -> team.getRole() == TeamRole.LEERKRACHT)
+                .findFirst()
+                .orElseThrow(() -> new NotFoundException("Leerkracht team not found"));
+
+        if (wordGuessed) {
+            bookaneers.setScore(bookaneers.getScore() + 1);
+        } else {
+            teacher.setScore(teacher.getScore() + 1);
+        }
+
+        teamRepository.save(bookaneers);
+        teamRepository.save(teacher);
     }
 }
