@@ -3,6 +3,7 @@ package be.kdg.bookaneers.controller;
 import be.kdg.bookaneers.dto.TextDataDto;
 import be.kdg.bookaneers.dto.TextDto;
 import be.kdg.bookaneers.exceptions.BadRequestException;
+import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.services.TextService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;

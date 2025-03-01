@@ -4,6 +4,7 @@ import be.kdg.bookaneers.domain.Text;
 import be.kdg.bookaneers.dto.TextDataDto;
 import be.kdg.bookaneers.dto.TextDto;
 import be.kdg.bookaneers.exceptions.BadRequestException;
+import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.repositories.TextRepository;
 import org.springframework.stereotype.Service;
 
@@ -47,5 +48,14 @@ public class TextService {
             text.setTitle(textDto.title());
             textRepository.save(text);
         } else throw new BadRequestException("text with title " + textDto.title() + " already exists");
+    }
+
+    public Optional<Text> updateText(UUID id, TextDataDto textDto) throws NotFoundException{
+        return textRepository.findById(id)
+                .map(text -> {
+                    text.setTitle(textDto.title());
+                    text.setContent(textDto.content());
+                    return textRepository.save(text);
+                });
     }
 }
