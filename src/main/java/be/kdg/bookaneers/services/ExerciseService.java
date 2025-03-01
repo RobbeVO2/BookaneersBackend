@@ -103,7 +103,7 @@ public class ExerciseService {
 
 
     private String findSentenceContainingWord(String word, Text text) throws BadRequestException {
-        String[] sentences = text.getContent().split("\\. ");
+        String[] sentences = text.getContent().split("[^.\\,:\\n][.?!…]+\\s*|[.?!…]+\\n+");
         String sentenceWithWord = Arrays.stream(sentences)
                 .filter(sentence -> sentence.contains(word))
                 .findFirst()
