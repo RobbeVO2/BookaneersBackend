@@ -68,7 +68,7 @@ public class GameService {
             var bookaneers = new Team();
             bookaneers.setRole(TeamRole.LEESROVERS);
             bookaneers.setScore(0);
-            bookaneers.setPlayerCount(0);
+            bookaneers.setPlayerCount(gameRequestDto.playerCount());
             teamRepository.save(bookaneers);
             teams.add(bookaneers);
 
