@@ -3,6 +3,8 @@ package be.kdg.bookaneers.services;
 import be.kdg.bookaneers.domain.Text;
 import be.kdg.bookaneers.dto.TextDataDto;
 import be.kdg.bookaneers.dto.TextDto;
+import be.kdg.bookaneers.exceptions.BadRequestException;
+import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.repositories.TextRepository;
 import org.springframework.stereotype.Service;
 
@@ -34,8 +36,29 @@ public class TextService {
         return textRepository.save(text);
     }
 
-    public void deleteById(UUID id) {
-        textRepository.deleteById(id);
+    public Text deleteById(UUID id) throws NotFoundException {
+        return textRepository.findById(id).map(text -> {
+            textRepository.deleteById(id);
+            return text;
+        }).orElseThrow(() -> new NotFoundException("unable to find text with id " + id));
     }
 
+    public void create(TextDataDto textDto) {
+        var optText = textRepository.findByTitle(textDto.title());
+        if (optText.isEmpty()) {
+            var text = new Text();
+            text.setContent(textDto.content());
+            text.setTitle(textDto.title());
+            textRepository.save(text);
+        } else throw new BadRequestException("text with title " + textDto.title() + " already exists");
+    }
+
+    public Text updateText(UUID id, TextDataDto textDto) throws NotFoundException{
+        return textRepository.findById(id)
+                .map(text -> {
+                    text.setTitle(textDto.title());
+                    text.setContent(textDto.content());
+                    return textRepository.save(text);
+                }).orElseThrow(() -> new NotFoundException("unable to find text with id " + id));
+    }
 }
