@@ -18,4 +18,6 @@ public interface TextRepository extends JpaRepository<Text, UUID> {
     WHERE g.id = :gameId
     """)
     Optional<Text> findByGameId(UUID gameId);
+
+    Optional<Text> findByTitle(String title);
 }
