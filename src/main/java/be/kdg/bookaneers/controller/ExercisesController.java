@@ -51,8 +51,8 @@ public class ExercisesController {
         return ResponseEntity.ok(exerciseDto);
     }
 
-    @GetMapping("/{word}")
-    public ResponseEntity<List<ExerciseDto>> getExercisesOfWord(@PathVariable String word) {
+    @GetMapping("/search")
+    public ResponseEntity<List<ExerciseDto>> getExercisesOfWord(@RequestParam String word) {
         var exercises = exerciseService.findByWord(word);
         if (exercises.isEmpty()) return ResponseEntity.noContent().build();
         return ResponseEntity.ok(exercises);

@@ -12,12 +12,9 @@ import java.util.UUID;
 @Repository
 public interface ExerciseRepository extends JpaRepository<Exercise, UUID> {
     @Query("""
-    SELECT e FROM Exercise e
-    LEFT JOIN FETCH e.letters l
-    GROUP BY e
-    HAVING STRING_AGG(l.character, '') = :word
+    SELECT e
+    FROM Exercise e
+    LEFT JOIN FETCH e.letters
     """)
-    List<Exercise> findByWord(@Param("word") String word);
-
-
+    List<Exercise> findAllWithLetters();
 }

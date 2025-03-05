@@ -41,10 +41,4 @@ public class MapperService {
                 letterDtos
         );
     }
-
-    public List<ExerciseDto> mapToExerciseDtos(List<Exercise> exercises) {
-        var result = new ArrayList<ExerciseDto>();
-        exercises.forEach(exercise -> result.add(mapToExerciseDto(exercise)));
-        return result;
-    }
 }

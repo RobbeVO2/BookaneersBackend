@@ -157,6 +157,16 @@ public class ExerciseService {
 
     @Transactional
     public List<ExerciseDto> findByWord(String word) {
-        return mapperService.mapToExerciseDtos(exerciseRepository.findByWord(word));
+        var exercises = new ArrayList<ExerciseDto>();
+        var allExercises = exerciseRepository.findAllWithLetters();
+        var wordBuilder = new StringBuilder();
+        allExercises.forEach(exercise -> {
+            var letters = exercise.getLetters();
+            letters.forEach(letter -> wordBuilder.append(letter.getCharacter()));
+            if (wordBuilder.toString().equals(word))
+                exercises.add(mapperService.mapToExerciseDto(exercise));
+            wordBuilder.delete(0, wordBuilder.length());
+        });
+        return exercises;
     }
 }
