@@ -53,6 +53,8 @@ public class ExercisesController {
 
     @GetMapping("/{word}")
     public ResponseEntity<List<ExerciseDto>> getExercisesOfWord(@PathVariable String word) {
-        return ResponseEntity.ok(exerciseService.findByWord(word));
+        var exercises = exerciseService.findByWord(word);
+        if (exercises.isEmpty()) return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(exercises);
     }
 }
