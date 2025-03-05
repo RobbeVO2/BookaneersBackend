@@ -51,7 +51,7 @@ public class GamesController {
         }
     }
     @PutMapping("/{gameId}/update-score")
-    public ResponseEntity<String> updateScore(@PathVariable UUID gameId, @RequestBody boolean wordGuessed) {
+    public ResponseEntity<Void> updateScore(@PathVariable UUID gameId, @RequestBody boolean wordGuessed) {
         service.updateTeamScore(gameId, wordGuessed);
         return ResponseEntity.ok().build();
     }

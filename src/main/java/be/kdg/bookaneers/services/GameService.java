@@ -122,18 +122,23 @@ public class GameService {
                 .findFirst()
                 .orElseThrow(() -> new NotFoundException("Leesrovers team not found"));
 
-        Team teacher = game.getTeams().stream()
-                .filter(team -> team.getRole() == TeamRole.LEERKRACHT)
-                .findFirst()
-                .orElseThrow(() -> new NotFoundException("Leerkracht team not found"));
+        if (game.getType().equals(GameType.MULTIPLAYER)) {
+            Team teacher = game.getTeams().stream()
+                    .filter(team -> team.getRole() == TeamRole.LEERKRACHT)
+                    .findFirst()
+                    .orElseThrow(() -> new NotFoundException("Leerkracht team not found"));
 
-        if (wordGuessed) {
+            if (wordGuessed) {
+                bookaneers.setScore(bookaneers.getScore() + 1);
+            } else {
+                teacher.setScore(teacher.getScore() + 1);
+            }
+
+            teamRepository.save(teacher);
+        } else if (wordGuessed) {
             bookaneers.setScore(bookaneers.getScore() + 1);
-        } else {
-            teacher.setScore(teacher.getScore() + 1);
         }
 
         teamRepository.save(bookaneers);
-        teamRepository.save(teacher);
     }
 }
