@@ -20,6 +20,7 @@ public class Exercise {
     @ElementCollection
     private List<String> synonyms;
     private char[] guessedLetters;
+    private boolean wordGuessed = false;
     @OneToMany(mappedBy = "exercise")
     @OrderColumn(name = "position")
     private List<Letter> letters;

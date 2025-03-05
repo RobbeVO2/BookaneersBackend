@@ -41,4 +41,8 @@ public class MapperService {
                 letterDtos
         );
     }
+
+    public ExerciseStatsDto mapToExerciseStatsDto(Exercise exercise) {
+        return new ExerciseStatsDto(mapToExerciseDto(exercise), exercise.getFlowerStage().ordinal(), exercise.isWordGuessed());
+    }
 }

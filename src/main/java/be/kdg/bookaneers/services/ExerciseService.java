@@ -5,6 +5,7 @@ import be.kdg.bookaneers.domain.Letter;
 import be.kdg.bookaneers.domain.enums.Stage;
 import be.kdg.bookaneers.domain.Text;
 import be.kdg.bookaneers.dto.ExerciseDto;
+import be.kdg.bookaneers.dto.ExerciseStatsDto;
 import be.kdg.bookaneers.dto.LetterDto;
 import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.exceptions.NotFoundException;
@@ -156,17 +157,24 @@ public class ExerciseService {
     }
 
     @Transactional
-    public List<ExerciseDto> findByWord(String word) {
-        var exercises = new ArrayList<ExerciseDto>();
+    public List<ExerciseStatsDto> findByWord(String word) {
+        var exercises = new ArrayList<ExerciseStatsDto>();
         var allExercises = exerciseRepository.findAllWithLetters();
         var wordBuilder = new StringBuilder();
         allExercises.forEach(exercise -> {
             var letters = exercise.getLetters();
             letters.forEach(letter -> wordBuilder.append(letter.getCharacter()));
             if (wordBuilder.toString().equals(word))
-                exercises.add(mapperService.mapToExerciseDto(exercise));
+                exercises.add(mapperService.mapToExerciseStatsDto(exercise));
             wordBuilder.delete(0, wordBuilder.length());
         });
         return exercises;
+    }
+
+    public Exercise endExercise(UUID id, boolean isWordGuessed) throws NotFoundException {
+        return exerciseRepository.findById(id).map(exercise -> {
+            exercise.setWordGuessed(isWordGuessed);
+            return exerciseRepository.save(exercise);
+        }).orElseThrow(() -> new NotFoundException("unable to find exercise with id " + id));
     }
 }
