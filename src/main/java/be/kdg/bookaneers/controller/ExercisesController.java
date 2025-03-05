@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -48,5 +49,10 @@ public class ExercisesController {
     public ResponseEntity<ExerciseDto> updateFlowerStage(@PathVariable UUID exerciseId) {
         ExerciseDto exerciseDto = exerciseService.updateFlowerStage(exerciseId);
         return ResponseEntity.ok(exerciseDto);
+    }
+
+    @GetMapping("/{word}")
+    public ResponseEntity<List<ExerciseDto>> getExercisesOfWord(@PathVariable String word) {
+        return ResponseEntity.ok(exerciseService.findByWord(word));
     }
 }
