@@ -50,6 +50,11 @@ public class GamesController {
             return ResponseEntity.badRequest().build();
         }
     }
+    @PutMapping("/{gameId}/update-score")
+    public ResponseEntity<Void> updateScore(@PathVariable UUID gameId, @RequestBody boolean wordGuessed) {
+        service.updateTeamScore(gameId, wordGuessed);
+        return ResponseEntity.ok().build();
+    }
 
     @GetMapping
     public ResponseEntity<GameDto> getGameByCode(@RequestParam String code) {

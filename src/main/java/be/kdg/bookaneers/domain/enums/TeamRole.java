@@ -1,6 +1,6 @@
 package be.kdg.bookaneers.domain.enums;
 
 public enum TeamRole {
-    BOOKANEERS,
-    TEACHER
+    LEESROVERS,
+    LEERKRACHT
 }
