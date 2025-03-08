@@ -1,6 +1,7 @@
 package be.kdg.bookaneers.controller;
 
 import be.kdg.bookaneers.dto.GameDto;
+import be.kdg.bookaneers.dto.GamePlayerStatsDto;
 import be.kdg.bookaneers.dto.GameRequestDto;
 import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.exceptions.NotFoundException;
@@ -9,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -57,7 +59,7 @@ public class GamesController {
     }
 
     @GetMapping
-    public ResponseEntity<GameDto> getGameByCode(@RequestParam String code) {
+    public ResponseEntity<List<GamePlayerStatsDto>> getGameByCode(@RequestParam String code) {
         try {
             return ResponseEntity.ok(service.findByCode(code));
         } catch (NotFoundException e) {
