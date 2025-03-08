@@ -113,4 +113,10 @@ public class GameService {
             return gameRepository.save(game).getId();
         }).orElseThrow(() -> new BadRequestException("ongeldige code: " + code));
     }
+
+    public GameDto findByCode(String code) {
+        return gameRepository.findByCodeWithTeams(code)
+                .map(mapperService::mapToGameDto)
+                .orElseThrow(() -> new NotFoundException("unable to find game with code " + code));
+    }
 }

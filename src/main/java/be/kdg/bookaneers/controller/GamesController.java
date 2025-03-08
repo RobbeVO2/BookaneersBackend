@@ -50,4 +50,14 @@ public class GamesController {
             return ResponseEntity.badRequest().build();
         }
     }
+
+    @GetMapping
+    public ResponseEntity<GameDto> getGameByCode(@RequestParam String code) {
+        try {
+            return ResponseEntity.ok(service.findByCode(code));
+        } catch (NotFoundException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
+    }
 }
