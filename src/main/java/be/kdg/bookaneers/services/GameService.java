@@ -28,15 +28,17 @@ public class GameService {
     private final TeamRepository teamRepository;
     private final ExerciseRepository exerciseRepository;
     private final MapperService mapperService;
+    private final GameStatsService gameStatsService;
     private static final String ALPHA_NUMERIC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    public GameService(GameRepository gameRepository, TextRepository textRepository, TeamRepository teamRepository, ExerciseRepository exerciseRepository, MapperService mapperService) {
+    public GameService(GameRepository gameRepository, TextRepository textRepository, TeamRepository teamRepository, ExerciseRepository exerciseRepository, MapperService mapperService, GameStatsService gameStatsService) {
         this.gameRepository = gameRepository;
         this.textRepository = textRepository;
         this.teamRepository = teamRepository;
         this.exerciseRepository = exerciseRepository;
         this.mapperService = mapperService;
+        this.gameStatsService = gameStatsService;
     }
 
     public List<Game> findAll() {
@@ -151,7 +153,7 @@ public class GameService {
                 .map(game -> {
                     var exercises = exerciseRepository.findByGameWithLetters(game);
                     game.setExercises(exercises);
-                    return mapperService.mapToGamePlayerStatsDtos(game);
+                    return gameStatsService.gatherGameStatsList(game);
                 })
                 .orElseThrow(() -> new NotFoundException("unable to find game with code " + code));
     }
