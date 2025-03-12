@@ -86,7 +86,7 @@ public class ExerciseService {
             exercise.setLetters(letters);
 
             String synonyms = chatService.synonym(lowerCaseWord);
-            exercise.setSynonyms(List.of(synonyms.split(", ")));
+            exercise.setSynonyms(new ArrayList<>(List.of(synonyms.split(", "))));
 
             Exercise savedExercise = exerciseRepository.save(exercise);
 

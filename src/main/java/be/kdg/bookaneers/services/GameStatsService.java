@@ -17,7 +17,7 @@ public class GameStatsService {
     public List<GamePlayerStatsDto> gatherGameStatsList(Game game) {
         List<GamePlayerStatsDto> gamePlayerStatsList = new ArrayList<>();
         var players = game.getTeams()
-                .stream().filter(team -> team.getRole().equals(TeamRole.LEESROVERS))
+                .stream().filter(team -> team.getRole().equals(TeamRole.LEESRÔVERS))
                 .findFirst()
                 .orElseThrow(() -> new BadRequestException("game has no LEESROVERS team"))
                 .getPlayerCount();

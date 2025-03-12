@@ -64,7 +64,7 @@ public class GameService {
 
             if (gameRequestDto.gameType().equals(GameType.MULTIPLAYER)) {
                 var teacher = new Team();
-                teacher.setRole(TeamRole.LEERKRACHT);
+                teacher.setRole(TeamRole.COMPUTER);
                 teacher.setScore(0);
                 teacher.setPlayerCount(1);
                 teamRepository.save(teacher);
@@ -72,7 +72,7 @@ public class GameService {
             }
 
             var bookaneers = new Team();
-            bookaneers.setRole(TeamRole.LEESROVERS);
+            bookaneers.setRole(TeamRole.LEESRÔVERS);
             bookaneers.setScore(0);
             bookaneers.setPlayerCount(gameRequestDto.playerCount());
             teamRepository.save(bookaneers);
@@ -112,7 +112,7 @@ public class GameService {
     public UUID join(String code) {
         return gameRepository.findByCodeWithTeams(code).map(game -> {
             if (game.getType() == GameType.SINGLE_PLAYER) throw new BadRequestException("spel " + code + " is enkel speler");
-            var bookaneers = game.getTeams().stream().filter(team -> team.getRole().equals(TeamRole.LEESROVERS)).toList();
+            var bookaneers = game.getTeams().stream().filter(team -> team.getRole().equals(TeamRole.LEESRÔVERS)).toList();
             var bookaneersTeam = bookaneers.get(0);
             bookaneersTeam.setPlayerCount(bookaneersTeam.getPlayerCount() + 1);
             teamRepository.save(bookaneersTeam);
@@ -124,15 +124,15 @@ public class GameService {
                 .orElseThrow(() -> new NotFoundException("Game with ID " + gameId + " not found"));
 
         Team bookaneers = game.getTeams().stream()
-                .filter(team -> team.getRole() == TeamRole.LEESROVERS)
+                .filter(team -> team.getRole() == TeamRole.LEESRÔVERS)
                 .findFirst()
                 .orElseThrow(() -> new NotFoundException("Leesrovers team not found"));
 
         if (game.getType().equals(GameType.MULTIPLAYER)) {
             Team teacher = game.getTeams().stream()
-                    .filter(team -> team.getRole() == TeamRole.LEERKRACHT)
+                    .filter(team -> team.getRole() == TeamRole.COMPUTER)
                     .findFirst()
-                    .orElseThrow(() -> new NotFoundException("Leerkracht team not found"));
+                    .orElseThrow(() -> new NotFoundException("Computer team not found"));
 
             if (wordGuessed) {
                 bookaneers.setScore(bookaneers.getScore() + 1);
