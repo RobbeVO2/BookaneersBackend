@@ -1,17 +1,14 @@
 package be.kdg.bookaneers.services;
 
-import be.kdg.bookaneers.domain.Account;
-import be.kdg.bookaneers.domain.Game;
-import be.kdg.bookaneers.domain.Team;
-import be.kdg.bookaneers.domain.Text;
-import be.kdg.bookaneers.dto.AccountDto;
-import be.kdg.bookaneers.dto.GameDto;
-import be.kdg.bookaneers.dto.TeamDto;
-import be.kdg.bookaneers.dto.TextDataDto;
+import be.kdg.bookaneers.domain.*;
+import be.kdg.bookaneers.domain.enums.TeamRole;
+import be.kdg.bookaneers.dto.*;
+import be.kdg.bookaneers.exceptions.BadRequestException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
 public class MapperService {
@@ -31,5 +28,24 @@ public class MapperService {
 
     public AccountDto mapToAccountDto(Account account) {
         return new AccountDto(account.getName(), account.getRole());
+    }
+
+    public ExerciseDto mapToExerciseDto(Exercise exercise) {
+        List<LetterDto> letterDtos = exercise.getLetters().stream()
+                .map(letter -> new LetterDto(letter.getCharacter(), letter. isFound()))
+                .toList();
+
+        return new ExerciseDto(
+                exercise.getId(),
+                exercise.getFlowerStage(),
+                exercise.getSentence(),
+                String.join(", ", exercise.getSynonyms()),
+                exercise.getGuessedLetters(),
+                letterDtos
+        );
+    }
+
+    public ExerciseStatsDto mapToExerciseStatsDto(Exercise exercise) {
+        return new ExerciseStatsDto(mapToExerciseDto(exercise), exercise.getFlowerStage().ordinal(), exercise.isWordGuessed());
     }
 }
