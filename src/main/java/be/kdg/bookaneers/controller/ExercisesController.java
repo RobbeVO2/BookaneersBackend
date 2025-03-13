@@ -2,6 +2,7 @@ package be.kdg.bookaneers.controller;
 
 import be.kdg.bookaneers.dto.ExerciseDto;
 import be.kdg.bookaneers.dto.ExerciseRequestDto;
+import be.kdg.bookaneers.dto.ExerciseStatsDto;
 import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.exceptions.NotFoundException;
 import be.kdg.bookaneers.services.ExerciseService;
@@ -9,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -48,5 +50,23 @@ public class ExercisesController {
     public ResponseEntity<ExerciseDto> updateFlowerStage(@PathVariable UUID exerciseId) {
         ExerciseDto exerciseDto = exerciseService.updateFlowerStage(exerciseId);
         return ResponseEntity.ok(exerciseDto);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<ExerciseStatsDto>> getExercisesOfWord(@RequestParam String word) {
+        var exercises = exerciseService.findByWord(word);
+        if (exercises.isEmpty()) return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(exercises);
+    }
+
+    @PutMapping("/end/{id}")
+    public ResponseEntity<Void> endExercise(@PathVariable UUID id, @RequestBody boolean isWordGuessed) {
+        try {
+            exerciseService.endExercise(id, isWordGuessed);
+            return ResponseEntity.ok().build();
+        } catch (NotFoundException e) {
+            log.error(e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
     }
 }
