@@ -21,22 +21,21 @@ VALUES
     (gen_random_uuid(), 1, 20, 1, (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1));
 
 -- Insert data into the exercise table
-INSERT INTO exercise (id, flower_stage, sentence, guessed_letters, game_id)
+INSERT INTO exercise (id, flower_stage, sentence, guessed_letters, game_id, word_guessed)
 VALUES
-    (gen_random_uuid(), 1, 'Dit is een zin.', '{"a", "b"}', (SELECT id FROM game WHERE code = 'CODE123' LIMIT 1)),
-    ('a1b2c3d4-e5f6-7890-1234-567890abcdef', 7, 'Loes rijdt graag op haar _', '{"t", "s", "e", "d", "k", "h", "m", "i"}', (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1));
-
+    (gen_random_uuid(), 1, 'Dit is een zin.', 'ab', (SELECT id FROM game WHERE code = 'CODE123' LIMIT 1), false),
+    ('a1b2c3d4-e5f6-7890-1234-567890abcdef', 7, 'Loes rijdt graag op haar _', 'tsedkhmipar', (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1), true);
 
 -- Insert data into the letter table
-INSERT INTO letter (id, character, found, exercise_id)
+INSERT INTO letter (id, character, found, exercise_id, position)
 VALUES
-    (gen_random_uuid(), 'a', true, (SELECT id FROM exercise WHERE sentence = 'Dit is een zin.' LIMIT 1)),
-    (gen_random_uuid(), 'b', false, (SELECT id FROM exercise WHERE sentence = 'Dit is een zin.' LIMIT 1)),
-    (gen_random_uuid(), 'p', false, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1)),
-    (gen_random_uuid(), 'a', false, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1)),
-    (gen_random_uuid(), 'a', false, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1)),
-    (gen_random_uuid(), 'r', false, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1)),
-    (gen_random_uuid(), 'd', true, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1));
+    (gen_random_uuid(), 'a', true, (SELECT id FROM exercise WHERE sentence = 'Dit is een zin.' LIMIT 1), 0),
+    (gen_random_uuid(), 'b', false, (SELECT id FROM exercise WHERE sentence = 'Dit is een zin.' LIMIT 1), 1),
+    (gen_random_uuid(), 'p', false, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1), 0),
+    (gen_random_uuid(), 'a', false, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1), 1),
+    (gen_random_uuid(), 'a', false, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1), 2),
+    (gen_random_uuid(), 'r', false, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1), 3),
+    (gen_random_uuid(), 'd', true, (SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1), 4);
 
 -- Insert data into the user table
 INSERT INTO account (id, name, password, role)

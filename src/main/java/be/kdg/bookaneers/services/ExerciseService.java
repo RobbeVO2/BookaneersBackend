@@ -5,6 +5,7 @@ import be.kdg.bookaneers.domain.Letter;
 import be.kdg.bookaneers.domain.enums.Stage;
 import be.kdg.bookaneers.domain.Text;
 import be.kdg.bookaneers.dto.ExerciseDto;
+import be.kdg.bookaneers.dto.ExerciseStatsDto;
 import be.kdg.bookaneers.dto.LetterDto;
 import be.kdg.bookaneers.exceptions.BadRequestException;
 import be.kdg.bookaneers.exceptions.NotFoundException;
@@ -12,10 +13,10 @@ import be.kdg.bookaneers.repositories.ExerciseRepository;
 import be.kdg.bookaneers.repositories.GameRepository;
 import be.kdg.bookaneers.repositories.LetterRepository;
 import be.kdg.bookaneers.repositories.TextRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 public class ExerciseService {
@@ -24,13 +25,15 @@ public class ExerciseService {
     private final ChatService chatService;
     private final GameRepository gameRepository;
     private final LetterRepository letterRepository;
+    private final MapperService mapperService;
     private static final Stage[] STAGES = Stage.values();
 
-    public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService, TextRepository textRepository, GameRepository gameRepository, LetterRepository letterRepository) {
+    public ExerciseService(ExerciseRepository exerciseRepository, ChatService chatService, TextRepository textRepository, GameRepository gameRepository, LetterRepository letterRepository, MapperService mapperService) {
         this.exerciseRepository = exerciseRepository;
         this.chatService = chatService;
         this.gameRepository = gameRepository;
         this.letterRepository = letterRepository;
+        this.mapperService = mapperService;
     }
 
     public List<Exercise> findAll() {
@@ -83,7 +86,7 @@ public class ExerciseService {
             exercise.setLetters(letters);
 
             String synonyms = chatService.synonym(lowerCaseWord);
-            exercise.setSynonyms(List.of(synonyms.split(", ")));
+            exercise.setSynonyms(new ArrayList<>(List.of(synonyms.split(", "))));
 
             Exercise savedExercise = exerciseRepository.save(exercise);
 
@@ -96,7 +99,7 @@ public class ExerciseService {
             gameExercises.add(savedExercise);
             gameRepository.save(game);
 
-            return convertToDto(savedExercise);
+            return mapperService.mapToExerciseDto(savedExercise);
         }
         throw new NotFoundException("Game with ID: " + gameId + " does not have a text");
     }
@@ -131,22 +134,7 @@ public class ExerciseService {
 
         exerciseRepository.save(exercise);
 
-        return convertToDto(exercise);
-    }
-
-    private ExerciseDto convertToDto(Exercise exercise) {
-        List<LetterDto> letterDtos = exercise.getLetters().stream()
-                .map(letter -> new LetterDto(letter.getCharacter(), letter. isFound()))
-                .collect(Collectors.toList());
-
-        return new ExerciseDto(
-                exercise.getId(),
-                exercise.getFlowerStage(),
-                exercise.getSentence(),
-                String.join(", ", exercise.getSynonyms()),
-                exercise.getGuessedLetters(),
-                letterDtos
-        );
+        return mapperService.mapToExerciseDto(exercise);
     }
 
     public Stage getNextStage(Stage currentStage) {
@@ -154,6 +142,7 @@ public class ExerciseService {
         return STAGES[nextIndex];
     }
 
+    @Transactional
     public ExerciseDto updateFlowerStage(UUID exerciseId) {
         Exercise exercise = exerciseRepository.findById(exerciseId)
                 .orElseThrow(() -> new NotFoundException("Exercise not found with ID: " + exerciseId));
@@ -164,6 +153,28 @@ public class ExerciseService {
 
         exerciseRepository.save(exercise);
 
-        return convertToDto(exercise);
+        return mapperService.mapToExerciseDto(exercise);
+    }
+
+    @Transactional
+    public List<ExerciseStatsDto> findByWord(String word) {
+        var exercises = new ArrayList<ExerciseStatsDto>();
+        var allExercises = exerciseRepository.findAllWithLetters();
+        var wordBuilder = new StringBuilder();
+        allExercises.forEach(exercise -> {
+            var letters = exercise.getLetters();
+            letters.forEach(letter -> wordBuilder.append(letter.getCharacter()));
+            if (wordBuilder.toString().equals(word))
+                exercises.add(mapperService.mapToExerciseStatsDto(exercise));
+            wordBuilder.delete(0, wordBuilder.length());
+        });
+        return exercises;
+    }
+
+    public Exercise endExercise(UUID id, boolean isWordGuessed) throws NotFoundException {
+        return exerciseRepository.findById(id).map(exercise -> {
+            exercise.setWordGuessed(isWordGuessed);
+            return exerciseRepository.save(exercise);
+        }).orElseThrow(() -> new NotFoundException("unable to find exercise with id " + id));
     }
 }

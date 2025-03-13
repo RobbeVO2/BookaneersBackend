@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -20,7 +21,8 @@ public class Exercise {
     @ElementCollection
     private List<String> synonyms;
     private char[] guessedLetters;
-    @OneToMany(mappedBy = "exercise")
+    private boolean wordGuessed = false;
+    @OneToMany(mappedBy = "exercise", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderColumn(name = "position")
     private List<Letter> letters;
     @ManyToOne
