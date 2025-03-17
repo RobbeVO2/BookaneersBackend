@@ -148,13 +148,13 @@ public class GameService {
         teamRepository.save(bookaneers);
     }
 
-    public List<GamePlayerStatsDto> findByCode(String code) {
-        return gameRepository.findByCodeWithTeams(code)
+    public List<GamePlayerStatsDto> gatherStats(UUID id) {
+        return gameRepository.findByIdWithTeams(id)
                 .map(game -> {
                     var exercises = exerciseRepository.findByGameWithLetters(game);
                     game.setExercises(exercises);
                     return gameStatsService.gatherGameStatsList(game);
                 })
-                .orElseThrow(() -> new NotFoundException("unable to find game with code " + code));
+                .orElseThrow(() -> new NotFoundException("unable to find game with id " + id));
     }
 }
