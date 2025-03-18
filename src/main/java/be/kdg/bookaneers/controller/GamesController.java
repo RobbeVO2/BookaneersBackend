@@ -58,10 +58,10 @@ public class GamesController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping
-    public ResponseEntity<List<GamePlayerStatsDto>> getGameByCode(@RequestParam String code) {
+    @GetMapping("/stats/{id}")
+    public ResponseEntity<List<GamePlayerStatsDto>> getGameStats(@PathVariable UUID id) {
         try {
-            return ResponseEntity.ok(service.findByCode(code));
+            return ResponseEntity.ok(service.gatherStats(id));
         } catch (NotFoundException e) {
             log.error(e.getMessage());
             return ResponseEntity.notFound().build();
