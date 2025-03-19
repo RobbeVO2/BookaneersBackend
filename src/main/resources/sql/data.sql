@@ -68,9 +68,9 @@ weet je wat, krol? zegt stan. een bril is tof.
 mama komt bij hem aan bed. stan slaapt, met zijn bril op! ook krol slaapt ...
 met een bril op,
 een oude bril van opa.'),
+
     ('034cc02c-3e2a-474c-9120-19a892b9b596', 'naar het pretpark', 'Yusef is laat. Heel laat.
-Om 9.00 gaan we, had de juf gezegd.
-Dat is over één minuut!
+Om 9.00 gaan we, had de juf gezegd. Dat is over één minuut!
 Snel loopt Yusef de straat in. Voor de school staat een bus. Gelukkig, ze hebben gewacht! Yusef kijkt rond in de bus. Waar zit Umar? Iedereen zit al in de bus. Alleen de juf staat nog buiten. `Fijn dat je er bent!, zegt ze. `Kom maar naast mij zitten'', zegt de juf. Dan kunnen we meteen weg. Jij mag bij het raam.'' `Ja'', lacht Yusef. Hij stapt in de bus. Ook de juf stapt in. De bus rijdt weg.
 Yusef kijkt naar buiten.
 Gisteren had hij nog zin in deze reis.
@@ -122,6 +122,10 @@ niet in.''
 `Te hoog en te snel.''
 `Daar merkje niks van, zegt Yusef.
 ');
+
+UPDATE text
+SET content = convert_from(convert_to(content, 'latin1'), 'utf8')
+WHERE content LIKE 'Ã%';
 
 -- Insert data into the game table
 INSERT INTO game (id, code, text_id, type)
@@ -183,3 +187,5 @@ VALUES
     ((SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1), 'ros'),
     ((SELECT id FROM exercise WHERE sentence = 'stan schudt van nee, maar hij _' LIMIT 1), 'gloeit'),
     ((SELECT id FROM exercise WHERE sentence = 'stan schudt van nee, maar hij _' LIMIT 1), 'kleurt');
+
+SELECT content, encode(content::bytea, 'escape') FROM text;
