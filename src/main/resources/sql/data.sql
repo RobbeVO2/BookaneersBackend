@@ -67,7 +67,61 @@ stan ligt in bed met poes krol. stan draagt zijn bril nog.
 weet je wat, krol? zegt stan. een bril is tof.
 mama komt bij hem aan bed. stan slaapt, met zijn bril op! ook krol slaapt ...
 met een bril op,
-een oude bril van opa.');
+een oude bril van opa.'),
+    ('034cc02c-3e2a-474c-9120-19a892b9b596', 'naar het pretpark', 'Yusef is laat. Heel laat.
+Om 9.00 gaan we, had de juf gezegd.
+Dat is over één minuut!
+Snel loopt Yusef de straat in. Voor de school staat een bus. Gelukkig, ze hebben gewacht! Yusef kijkt rond in de bus. Waar zit Umar? Iedereen zit al in de bus. Alleen de juf staat nog buiten. `Fijn dat je er bent!, zegt ze. `Kom maar naast mij zitten'', zegt de juf. Dan kunnen we meteen weg. Jij mag bij het raam.'' `Ja'', lacht Yusef. Hij stapt in de bus. Ook de juf stapt in. De bus rijdt weg.
+Yusef kijkt naar buiten.
+Gisteren had hij nog zin in deze reis.
+Fijn, een dag weg van school. Een dag
+zonder rekenen en taal.
+Maar nu zit hij naast de juf.
+En Yusef wil veel liever naast Umar
+zitten.
+Hij wil zijn eten met hem delen.
+En het snoep dat in zijn tas zit.
+Dat snoep mag de juf niet zien.
+`Je mag geen snoep meenemen,
+heeft de juf gisteren gezegd.
+Maar toch heeft Yusef snoep in zijn tas gestopt. Soms kun je iets doen wat niet mag, vindt hij.
+Hij denkt aan het pretpark in zijn stad Raqqa.
+Het pretpark was net nieuw, gebouwd door soldaten van IS.
+Yusef kijkt naar buiten. Maar hij ziet niets. En nu gaat Yusef dus toch naar een pretpark. Alleen niet in Syrië, maar in Nederland.
+Yusef draait zich om.
+''Zoek je Umar?, vraagt de juf. Zij weet
+dat Umar zijn beste vriend is.
+Umar is ziek. Daarom kon hij niet mee.''
+Yusef zegt niets.
+`jammer, hè?, zegt de juf. `Maar je kunt met Lahip en Helen mee.'' Weer zegt Yusef niets.
+Ze vertrouwde de soldaten niet.
+`Ze zijn gevaarlijk, Yusef. Je weet niet
+wat ze gaan doen.''
+Yusef wilde toch gaan.
+Maar zijn vader hield hem tegen.
+`Luister naar je moeder, zei hij.
+Het pretpark was dicht bij zijn huis. Maar van mama mocht hij er niet naartoe.''`Wat vind je daarvan?, vraagt de juf.
+`Goed, hoor, zegt Yusef.
+Maar hij meent er niets van.
+Hij zou met Umar in de achtbaan gaan. Samen over de kop.
+Waarom is Umar nou net vandaag
+ziek?
+Goed bij elkaar blijven!, roept de juf. `Ik wil niemand alleen zien!''
+Lahip en Helen knikken : Kom, we gaan, zegt Lahip. `Zullen we naar de botsauto''s?''
+`Ik wil niet in de botsauto''s, zegt Helen.
+`Ben jij er ooit in geweest?, vraagt
+Lahip.
+Yusef knikt: `ja, in Raqqa.''
+Waarom zegt hij dat nou?
+`Leuk, ik wil wel met je mee.''
+
+`Ik wilde eigenlijk naar de achtbaan, zegt Yusef.
+`Echt?, vraagt Helen. `Daar ga ik zeker
+niet in.''
+`Waarom niet?, vraagt Yusef.
+`Te hoog en te snel.''
+`Daar merkje niks van, zegt Yusef.
+');
 
 -- Insert data into the game table
 INSERT INTO game (id, code, text_id, type)
