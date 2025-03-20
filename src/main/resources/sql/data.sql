@@ -69,7 +69,7 @@ mama komt bij hem aan bed. stan slaapt, met zijn bril op! ook krol slaapt ...
 met een bril op,
 een oude bril van opa.'),
 
-    ('034cc02c-3e2a-474c-9120-19a892b9b596', 'naar het pretpark', 'Yusef is laat. Heel laat.
+    ('034cc02c-3e2a-474c-9120-19a892b9b596', 'Schoolreis', 'Yusef is laat. Heel laat.
 Om 9.00 gaan we, had de juf gezegd. Dat is over één minuut!
 Snel loopt Yusef de straat in. Voor de school staat een bus. Gelukkig, ze hebben gewacht! Yusef kijkt rond in de bus. Waar zit Umar? Iedereen zit al in de bus. Alleen de juf staat nog buiten. `Fijn dat je er bent!, zegt ze. `Kom maar naast mij zitten'', zegt de juf. Dan kunnen we meteen weg. Jij mag bij het raam.'' `Ja'', lacht Yusef. Hij stapt in de bus. Ook de juf stapt in. De bus rijdt weg.
 Yusef kijkt naar buiten.
@@ -123,17 +123,14 @@ niet in.''
 `Daar merkje niks van, zegt Yusef.
 ');
 
-UPDATE text
-SET content = convert_from(convert_to(content, 'latin1'), 'utf8')
-WHERE content LIKE 'Ã%';
-
 -- Insert data into the game table
 INSERT INTO game (id, code, text_id, type)
 VALUES
     (gen_random_uuid(), 'CODE123', (SELECT id FROM text WHERE title = 'Verhaal 1' LIMIT 1), 1),
     (gen_random_uuid(), 'CODE456', (SELECT id FROM text WHERE title = 'Verhaal 2' LIMIT 1), 1),
     ('e1bd0ff9-6d42-498e-b0e8-233141a5aa4c', 'CODE789', (SELECT id FROM text WHERE title = 'Loes en haar paard' LIMIT 1), 1),
-    ('41ca5994-20f8-437a-9ae6-8257f80da9c1', '4825-468C', (SELECT id FROM text WHERE title = 'Bril' LIMIT 1), 1);
+    ('41ca5994-20f8-437a-9ae6-8257f80da9c1', '4825-468C', (SELECT id FROM text WHERE title = 'Bril' LIMIT 1), 1),
+    ('2e22f397-9a7b-42c2-ac5b-ffba35dc0ea5', 'BD97-758D', (SELECT id FROM text WHERE title = 'Schoolreis' LIMIT 1), 1);
 
 -- Insert data into the team table
 INSERT INTO team (id, player_count, score, role, game_id)
@@ -143,7 +140,9 @@ VALUES
     (gen_random_uuid(), 3, 10, 0, (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1)),
     (gen_random_uuid(), 1, 20, 1, (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1)),
     (gen_random_uuid(), 5, 0, 0, (SELECT id FROM game WHERE code = '4825-468C' LIMIT 1)),
-    (gen_random_uuid(), 1, 0, 1, (SELECT id FROM game WHERE code = '4825-468C' LIMIT 1));
+    (gen_random_uuid(), 1, 0, 1, (SELECT id FROM game WHERE code = '4825-468C' LIMIT 1)),
+    (gen_random_uuid(), 4, 0, 0, (SELECT id FROM game WHERE code = 'BD97-758D' LIMIT 1)),
+    (gen_random_uuid(), 1, 0, 1, (SELECT id FROM game WHERE code = 'BD97-758D' LIMIT 1));
 
 
 -- Insert data into the exercise table
@@ -151,7 +150,10 @@ INSERT INTO exercise (id, flower_stage, sentence, guessed_letters, game_id, word
 VALUES
     (gen_random_uuid(), 1, 'Dit is een zin.', 'ab', (SELECT id FROM game WHERE code = 'CODE123' LIMIT 1), false),
     ('a1b2c3d4-e5f6-7890-1234-567890abcdef', 7, 'Loes rijdt graag op haar _', 'tsedkhmipar', (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1), true),
-    ('54752bb3-6152-4f9a-9a8d-5875368f84c5', 0, 'stan schudt van nee, maar hij _', '', (SELECT id FROM game WHERE code = '4825-468C' LIMIT 1), false);
+    ('54752bb3-6152-4f9a-9a8d-5875368f84c5', 0, 'stan schudt van nee, maar hij _', '', (SELECT id FROM game WHERE code = '4825-468C' LIMIT 1), false),
+    ('34344f5d-5330-4b41-a15f-3fb96820d2c8', 0, 'Hij denkt aan het _ in zijn stad Raqqa', '', (SELECT id FROM game WHERE code = 'BD97-758D' LIMIT 1), false),
+    ('2bc83e34-972b-4cc8-b44b-65b09c6ac207', 0, 'Hij zou met Umar in de _ gaan', '', (SELECT id FROM game WHERE code = 'BD97-758D' LIMIT 1), false),
+    ('f61e4bc6-9c2a-4910-a568-5234b4af35de', 0, 'Het pretpark was net nieuw, gebouwd door _ van IS', '', (SELECT id FROM game WHERE code = 'BD97-758D' LIMIT 1), false);
 
 -- Insert data into the letter table
 INSERT INTO letter (id, character, found, exercise_id, position)
@@ -168,7 +170,31 @@ VALUES
     (gen_random_uuid(), 'o', false, (SELECT id FROM exercise WHERE sentence = 'stan schudt van nee, maar hij _' LIMIT 1), 2),
     (gen_random_uuid(), 'o', false, (SELECT id FROM exercise WHERE sentence = 'stan schudt van nee, maar hij _' LIMIT 1), 3),
     (gen_random_uuid(), 's', false, (SELECT id FROM exercise WHERE sentence = 'stan schudt van nee, maar hij _' LIMIT 1), 4),
-    (gen_random_uuid(), 't', false, (SELECT id FROM exercise WHERE sentence = 'stan schudt van nee, maar hij _' LIMIT 1), 5);
+    (gen_random_uuid(), 't', false, (SELECT id FROM exercise WHERE sentence = 'stan schudt van nee, maar hij _' LIMIT 1), 5),
+    (gen_random_uuid(), 'p', false, (SELECT id FROM exercise WHERE sentence = 'Hij denkt aan het _ in zijn stad Raqqa' LIMIT 1), 0),
+    (gen_random_uuid(), 'r', false, (SELECT id FROM exercise WHERE sentence = 'Hij denkt aan het _ in zijn stad Raqqa' LIMIT 1), 1),
+    (gen_random_uuid(), 'e', false, (SELECT id FROM exercise WHERE sentence = 'Hij denkt aan het _ in zijn stad Raqqa' LIMIT 1), 2),
+    (gen_random_uuid(), 't', false, (SELECT id FROM exercise WHERE sentence = 'Hij denkt aan het _ in zijn stad Raqqa' LIMIT 1), 3),
+    (gen_random_uuid(), 'p', false, (SELECT id FROM exercise WHERE sentence = 'Hij denkt aan het _ in zijn stad Raqqa' LIMIT 1), 4),
+    (gen_random_uuid(), 'a', false, (SELECT id FROM exercise WHERE sentence = 'Hij denkt aan het _ in zijn stad Raqqa' LIMIT 1), 5),
+    (gen_random_uuid(), 'r', false, (SELECT id FROM exercise WHERE sentence = 'Hij denkt aan het _ in zijn stad Raqqa' LIMIT 1), 6),
+    (gen_random_uuid(), 'k', false, (SELECT id FROM exercise WHERE sentence = 'Hij denkt aan het _ in zijn stad Raqqa' LIMIT 1), 7),
+    (gen_random_uuid(), 'a', false, (SELECT id FROM exercise WHERE sentence = 'Hij zou met Umar in de _ gaan' LIMIT 1), 0),
+    (gen_random_uuid(), 'c', false, (SELECT id FROM exercise WHERE sentence = 'Hij zou met Umar in de _ gaan' LIMIT 1), 1),
+    (gen_random_uuid(), 'h', false, (SELECT id FROM exercise WHERE sentence = 'Hij zou met Umar in de _ gaan' LIMIT 1), 2),
+    (gen_random_uuid(), 't', false, (SELECT id FROM exercise WHERE sentence = 'Hij zou met Umar in de _ gaan' LIMIT 1), 3),
+    (gen_random_uuid(), 'b', false, (SELECT id FROM exercise WHERE sentence = 'Hij zou met Umar in de _ gaan' LIMIT 1), 4),
+    (gen_random_uuid(), 'a', false, (SELECT id FROM exercise WHERE sentence = 'Hij zou met Umar in de _ gaan' LIMIT 1), 5),
+    (gen_random_uuid(), 'a', false, (SELECT id FROM exercise WHERE sentence = 'Hij zou met Umar in de _ gaan' LIMIT 1), 6),
+    (gen_random_uuid(), 'n', false, (SELECT id FROM exercise WHERE sentence = 'Hij zou met Umar in de _ gaan' LIMIT 1), 7),
+    (gen_random_uuid(), 's', false, (SELECT id FROM exercise WHERE sentence = 'Het pretpark was net nieuw, gebouwd door _ van IS' LIMIT 1), 0),
+    (gen_random_uuid(), 'o', false, (SELECT id FROM exercise WHERE sentence = 'Het pretpark was net nieuw, gebouwd door _ van IS' LIMIT 1), 1),
+    (gen_random_uuid(), 'l', false, (SELECT id FROM exercise WHERE sentence = 'Het pretpark was net nieuw, gebouwd door _ van IS' LIMIT 1), 2),
+    (gen_random_uuid(), 'd', false, (SELECT id FROM exercise WHERE sentence = 'Het pretpark was net nieuw, gebouwd door _ van IS' LIMIT 1), 3),
+    (gen_random_uuid(), 'a', false, (SELECT id FROM exercise WHERE sentence = 'Het pretpark was net nieuw, gebouwd door _ van IS' LIMIT 1), 4),
+    (gen_random_uuid(), 't', false, (SELECT id FROM exercise WHERE sentence = 'Het pretpark was net nieuw, gebouwd door _ van IS' LIMIT 1), 5),
+    (gen_random_uuid(), 'e', false, (SELECT id FROM exercise WHERE sentence = 'Het pretpark was net nieuw, gebouwd door _ van IS' LIMIT 1), 6),
+    (gen_random_uuid(), 'n', false, (SELECT id FROM exercise WHERE sentence = 'Het pretpark was net nieuw, gebouwd door _ van IS' LIMIT 1), 7);
 
 
 -- Insert data into the user table
@@ -186,6 +212,10 @@ VALUES
     ((SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1), 'knol'),
     ((SELECT id FROM exercise WHERE sentence = 'Loes rijdt graag op haar _' LIMIT 1), 'ros'),
     ((SELECT id FROM exercise WHERE sentence = 'stan schudt van nee, maar hij _' LIMIT 1), 'gloeit'),
-    ((SELECT id FROM exercise WHERE sentence = 'stan schudt van nee, maar hij _' LIMIT 1), 'kleurt');
-
-SELECT content, encode(content::bytea, 'escape') FROM text;
+    ((SELECT id FROM exercise WHERE sentence = 'stan schudt van nee, maar hij _' LIMIT 1), 'kleurt'),
+    ((SELECT id FROM exercise WHERE sentence = 'Hij denkt aan het _ in zijn stad Raqqa' LIMIT 1), 'kermis'),
+    ((SELECT id FROM exercise WHERE sentence = 'Hij denkt aan het _ in zijn stad Raqqa' LIMIT 1), 'achtbaan'),
+    ((SELECT id FROM exercise WHERE sentence = 'Hij zou met Umar in de _ gaan' LIMIT 1), 'attractie'),
+    ((SELECT id FROM exercise WHERE sentence = 'Hij zou met Umar in de _ gaan' LIMIT 1), 'draaimolen'),
+    ((SELECT id FROM exercise WHERE sentence = 'Het pretpark was net nieuw, gebouwd door _ van IS' LIMIT 1), 'troepen'),
+    ((SELECT id FROM exercise WHERE sentence = 'Het pretpark was net nieuw, gebouwd door _ van IS' LIMIT 1), 'leger');
