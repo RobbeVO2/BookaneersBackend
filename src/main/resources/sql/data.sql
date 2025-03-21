@@ -141,7 +141,7 @@ VALUES
     (gen_random_uuid(), 1, 20, 1, (SELECT id FROM game WHERE code = 'CODE456' LIMIT 1)),
     (gen_random_uuid(), 5, 0, 0, (SELECT id FROM game WHERE code = '4825-468C' LIMIT 1)),
     (gen_random_uuid(), 1, 0, 1, (SELECT id FROM game WHERE code = '4825-468C' LIMIT 1)),
-    (gen_random_uuid(), 4, 0, 0, (SELECT id FROM game WHERE code = 'BD97-758D' LIMIT 1)),
+    (gen_random_uuid(), 3, 0, 0, (SELECT id FROM game WHERE code = 'BD97-758D' LIMIT 1)),
     (gen_random_uuid(), 1, 0, 1, (SELECT id FROM game WHERE code = 'BD97-758D' LIMIT 1));
 
 
