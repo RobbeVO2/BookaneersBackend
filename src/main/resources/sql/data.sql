@@ -5,69 +5,13 @@ VALUES
     (gen_random_uuid(), 'Verhaal 2', 'Dit is de inhoud van verhaal 2.'),
     ('515c7aae-c915-4805-853e-48f919d0c3e2', 'Loes en haar paard', 'Loes gaat naar de stal. Loes rijdt graag op haar paard. Het paard van Loes heet Chica. Loes geeft Chica een wortel. Dit is een hele lange zin om de hint te kunnen testen bla bla bla bla bla bla bla bla bla.'),
     ('99e2210a-fcfa-477a-ba45-d3f4104ef11e', 'Bril', '
-stan kijkt op.
-juf noemt zijn naam.
-stan, lees de zin op het bord, zegt ze. stan kijkt naar het bord.
-hij leest de zin. het gaat niet vlot. juf helpt.
-dan lukt het wel.
-juf zet nog een zin op het bord.
-stan, kom eens tot bij mij, zegt ze dan. stan gaat tot bij jut.
-hij staat vlak bij het bord. lees je de zin?
-jut vraagt het lief. stan leest.
-het gaat heel vlot nu.
-jij krijgt een brief, zegt jut.
-een brief voor je mama en papa. ik denk dot je niet goed ziet.
-je moet naar de arts). oh nee, denkt stan. dan moet ik een bril. dat wil ik niet.
-ik vind een bril stom! erg stom!
-juf maakt een brief op.
-een brief voor mama en papa. ze steekt hem in de tas van stan.
-geef die brief aan je mama, zegt juf. stan knikt.
-ik doe het niet, denkt hij. ik hou die brief bij mij.
 ik wil geen bril!
 dag jongen, zegt ma.
 ze neemt de tas van stan aan. hij trekt de tas uit haar hand. hij is bang dot ze de brief vindt. stan, wat doe je? vraagt ma.
 ik neem mijn tas, zegt stan. ik maak eerst mijn taak. daar kijkt ma van op.
 ma kijkt naar haar zoon. is er iets, stan?
 stan schudt van nee, maar hij bloost.
-ma ziet dot.
-kom, geef die tas maar aan mij, zegt ze.
-wat is dit? vraagt ma. ze toont de brief.
-ik wil geen bril! roept stan. ma leest de brief.
-nu snapt ze het.
-dan belt ze naar een dokter. dat is in orde, zegt ze.
-je mag morgen naar de dokter.
-van de dokter moet stan een bril dragen. ik wil niet! roept de jongen.
-je moet, zegt ma.
-we gaan nu naar de winkel. in de winkel is stan stout. hij doet heel flauw .
-hij zit op de grond. ma wordt het beu.
-ze kiest dan zelf maar een bril. een groene.
-stan vindt groen mooi.
-ma zet de bril op de neus van stan. die past.
-goed zo, zegt de man uit de winkel. kom er morgen maar om.
-dan is de bril klaar.
-stan heeft zijn bril.
-morgen moet hij er mee naar school. ik steek mijn bril weg, denkt stan. als ma hem niet vindt,
-dan kan ik zonder bril naar school. hij zoekt een goede plek.
-in de koelkast !
-waar is je bril? vraagt ma. ik weet het niet, zegt stan. ma zoekt.
-op de kast, in de kast ... geen bril. maar ma trekt alle deuren open. ook die van de koelkast.
-wat is dat? roept ma boos. je zet nu die bril op.
-en je houdt hem op!
-stan kijkt sip
-en zet de koude bril op zijn neus.
-dag stan!
-dat is de stem van sien. zij komt bij stan in huis. nu krijg je het, denkt stan. nu lacht ze me uit.
-maar sien lacht niet. stan, jij ziet er knap uit!
-vind je? vraagt stan stil. ja hoor! roept sien.
-ik vind een bril tot,
-maar ik krijg er geen.
-die bril staat jou heel goed. je lijkt wel een ster!
-stan krijgt een blos.
-stan ligt in bed met poes krol. stan draagt zijn bril nog.
-weet je wat, krol? zegt stan. een bril is tof.
-mama komt bij hem aan bed. stan slaapt, met zijn bril op! ook krol slaapt ...
-met een bril op,
-een oude bril van opa.'),
+'),
 
     ('034cc02c-3e2a-474c-9120-19a892b9b596', 'Schoolreis', 'Yusef is laat. Heel laat.
 Om 9.00 gaan we, had de juf gezegd. Dat is over één minuut!
@@ -121,6 +65,79 @@ niet in.''
 `Waarom niet?, vraagt Yusef.
 `Te hoog en te snel.''
 `Daar merkje niks van, zegt Yusef.
+'),
+    (gen_random_uuid(), 'Sneeuwpret', 'Saar kijkt naar buiten. Alles is wit! Vannacht heeft het gesneeuwd. Saar trekt snel haar jas aan. "Ik ga naar buiten!" roept ze.
+
+Buiten maakt ze een sneeuwbal. Dan nog een. Ze gooit de bal naar haar broer Tim. "Hé!" roept Tim. "Dat was koud!"
+
+Saar lacht. "Kom op, sneeuwballengevecht!"
+
+Tim pakt ook sneeuw en gooit een bal terug. Saar duikt opzij. De bal mist haar net. "Haha! Mis!" roept ze.
+
+Dan ziet Saar hun buurjongen Sam. "Sam! Kom je mee spelen?" Sam rent naar hen toe. "Ja! Ik maak een sneeuwpop!"
+
+Samen rollen ze grote ballen. Eerst een grote voor de buik, dan een kleinere voor het hoofd. "Wat een mooie sneeuwpop!" zegt Saar. "Nu nog een muts en een sjaal!"
+
+Mama komt naar buiten. "Wat een mooie sneeuwpop! Maar nu eerst warme chocomelk!" Saar en Tim rennen naar binnen. Buiten blijft de sneeuwpop staan, helemaal klaar voor nog een dag vol sneeuwpret.'),
+    (gen_random_uuid(), 'Speurtocht', 'Sam en Noor lopen door het bos. Ze doen een speurtocht. "Volgens de kaart moeten we hier links," zegt Sam.
+
+"Kijk daar!" roept Noor. Ze wijst naar een grote steen. Op de steen ligt een briefje. "Een aanwijzing!" zegt Sam.
+
+Noor leest voor: "Zoek een boom met drie stammen."
+
+Ze kijken om zich heen. "Daar!" roept Sam. Ze rennen naar de boom. Onder de boom ligt een kleine houten kist.
+
+"Doe open!" zegt Noor.
+
+Sam tilt de deksel op. In de kist ligt een papiertje. "Gefeliciteerd! Jullie hebben de schat gevonden!"
+
+Noor pakt het papiertje en leest verder. "Jullie zijn echte speurneuzen! Maar nu moeten jullie terug naar het beginpunt om de beloning te krijgen."
+
+Sam en Noor kijken elkaar aan. "Een beloning?" zegt Sam. "Wat zou het zijn?"
+
+Ze rennen terug over het bospad. Bij het startpunt wacht hun meester met een grote glimlach. "Goed gedaan! Jullie krijgen allebei een mooie medaille voor de beste speurders!"
+
+Noor en Sam juichen. "Dit was de beste speurtocht ooit!" zegt Noor.'),
+    (gen_random_uuid(), 'slapen bij oma en opa', 'Stan gaat logeren bij opa en oma. "Wat leuk dat je er bent!" zegt oma.
+Na het avondeten haalt opa een boek. "Een verhaaltje voor het slapengaan," zegt hij.
+Stan is heel blij en springt op het bed.
+“nou, nou. Ga maar rustig zitten en dan kunnen we beginnen”, zegt opa.
+Stan luistert aandachtig. Het verhaal gaat over een draak die vrienden maakt met een ridder. "Wat een mooi verhaal!" zegt Stan.
+Oma stopt Stan gezellig in. "Slaap lekker," zegt ze.
+Maar Stan kan niet slapen. Het is hier anders dan thuis. Het bed kraakt een beetje, en de klok in de gang tikt hard.
+Dan hoort hij voetstappen. Opa komt binnen. "Nog wakker?" vraagt hij.
+Stan knikt. Opa lacht. "Kom, we drinken samen een kop warme melk."
+Samen drinken ze warme melk in de keuken. Dan geeuwt Stan. "Nu ben ik wel moe," zegt hij.
+Opa brengt hem terug naar bed. "Slaap lekker, jongen." En dit keer slaapt Stan meteen in.
+'),
+    (gen_random_uuid(), 'Spannend geheim', 'Sofie en Milan zitten op de speelplaats. "Ik moet je iets vertellen," fluistert Sofie.
+Milan kijkt nieuwsgierig en vraagt opgewekt: "Wat is er, wat is er?".
+Sofie wijst naar de struiken. "Daar in die struiken, heb ik iets verstopt."
+Samen lopen ze naar de struiken. Sofie graaft met haar handen in de aarde. "Kijk hoe mooi!" zegt ze.
+Milan ziet een kleine kist. "Wat zit erin?" vraagt hij.
+Sofie opent de kist. Binnenin ligt een oude munt. "Ik heb hem gevonden in de tuin van oma, achter de schuur!" zegt ze trots.
+"Wauw," zegt Milan. "We moeten dit onderzoeken! Misschien is het een schat!"
+Ze rennen naar de meester. "Meester, kijk eens!" De meester bekijkt de munt. "Dit lijkt wel een hele oude munt. Misschien wel honderd jaar oud!"
+Sofie en Milan kijken elkaar aan. "Wat een spannend geheim!" zegt Sofie.
+'),
+    (gen_random_uuid(), 'Schoolfeest', 'Vandaag is het schoolfeest! Sarah trekt haar mooiste jurk aan. "Kom je, Finn?" roept ze naar haar broer.
+Op school klinkt muziek. Overal hangen ballonnen en slingers. Sarah danst met haar vriendinnen. "Wat een leuke muziek!"
+Finn loopt naar de tafel met snoep. "Hmm, wat zal ik kiezen?" Hij neemt een roze spekje. "Lekker!"
+De juf komt op het podium. "Iedereen klaar voor de spelletjes?" roept ze. Iedereen juicht.
+Ze doen stoelendans, een quiz en een danswedstrijd. Sarah wint! "Hoera!" juichen haar vriendinnen.
+Na de spelletjes krijgt iedereen een ijsje. Sarah likt tevreden aan haar aardbeienijs. "Dit is het lekkerste ijs ooit!" zegt ze.
+Dan begint de talentenshow. Finn speelt gitaar en Sarah zingt mee. Iedereen klapt. "Wat een optreden!" roept de juf.
+Na de show is het feest bijna voorbij. "Wat een leuk feest!" zegt Sarah. "Ik wou dat het elke dag schoolfeest was!"
+'),
+    (gen_random_uuid(), 'Storm op zee', 'Simon zit in een boot met zijn vader. Ze gaan vissen. "Kijk eens, Simon! Een meeuw!" zegt zijn vader.
+Simon kijkt omhoog. "Wat vliegt hij mooi!"
+Maar dan worden de golven hoger. De lucht wordt donker. "Papa, het waait hard!" roept Simon.
+De boot schommelt op de golven. "Er komt een storm aan!" zegt papa. "We moeten terug naar de haven!"
+Ze varen zo snel mogelijk terug. De wind giert om hen heen. "Hou je goed vast, Simon!", zegt papa. Simon antwoord. “Oké ik ben wel bang!”.
+Eindelijk zien ze de haven. "Bijna thuis!" zegt papa.
+Ze leggen de boot aan. "Dat was spannend," zegt Simon. "Maar ook een beetje eng."
+Papa knikt. "Maar we zijn veilig aan land. En kijk eens, we hebben ook nog vis gevangen!"
+Simon lacht. "Wat een avontuur!" Ze lopen naar huis, waar mama hen opwacht met warme soep. "Dat is precies wat we nodig hebben na zo''n storm!"
 ');
 
 -- Insert data into the game table
