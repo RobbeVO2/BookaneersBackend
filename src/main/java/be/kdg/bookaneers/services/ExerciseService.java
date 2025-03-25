@@ -106,7 +106,18 @@ public class ExerciseService {
 
 
     private String findSentenceContainingWord(String word, Text text) throws BadRequestException {
-        String[] sentences = text.getContent().split("(?<=[.?!…])\\s+|(?<=[.?!…])\\n+");
+        String[] sentences = text.getContent().split(
+                "(?<=[.?!…])(?=(?:\\s+|\\n+|,\\s+|['\"`]))"
+        );
+
+        // Remove surrounding quotes
+        for (int i = 0; i < sentences.length; i++) {
+            sentences[i] = sentences[i]
+                    .replaceAll("[\"'`]?", "")
+                    .replaceAll("([.!?:;])?,$", "$1")
+                    .trim();
+        }
+
         String sentenceWithWord = Arrays.stream(sentences)
                 .filter(sentence -> sentence.contains(word))
                 .findFirst()

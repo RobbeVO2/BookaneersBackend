@@ -22,7 +22,7 @@ public class TextService {
     }
 
     public List<TextDto> getAllTexts() {
-        return textRepository.findAll().stream()
+        return textRepository.findAllOrdered().stream()
                 .map(text -> new TextDto(text.getTitle(), text.getContent(), text.getId()))
                 .toList();
     }
@@ -47,7 +47,8 @@ public class TextService {
         var optText = textRepository.findByTitle(textDto.title());
         if (optText.isEmpty()) {
             var text = new Text();
-            text.setContent(textDto.content());
+            var textConcat = textDto.content().replaceAll("\\s+", " ");
+            text.setContent(textConcat);
             text.setTitle(textDto.title());
             textRepository.save(text);
         } else throw new BadRequestException("text with title " + textDto.title() + " already exists");
