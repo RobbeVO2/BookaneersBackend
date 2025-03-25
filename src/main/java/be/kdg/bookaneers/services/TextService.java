@@ -47,7 +47,8 @@ public class TextService {
         var optText = textRepository.findByTitle(textDto.title());
         if (optText.isEmpty()) {
             var text = new Text();
-            text.setContent(textDto.content());
+            var textConcat = textDto.content().replaceAll("\\s+", " ");
+            text.setContent(textConcat);
             text.setTitle(textDto.title());
             textRepository.save(text);
         } else throw new BadRequestException("text with title " + textDto.title() + " already exists");
