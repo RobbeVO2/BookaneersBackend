@@ -22,7 +22,7 @@ public class TextService {
     }
 
     public List<TextDto> getAllTexts() {
-        return textRepository.findAll().stream()
+        return textRepository.findAllOrdered().stream()
                 .map(text -> new TextDto(text.getTitle(), text.getContent(), text.getId()))
                 .toList();
     }
